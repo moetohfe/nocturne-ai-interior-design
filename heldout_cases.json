@@ -1,0 +1,373 @@
+[
+ {
+  "id": "H01",
+  "category": "held-out",
+  "request": "Can we skip gray entirely? I find it gloomy.",
+  "expected": {
+   "colors_avoid": [
+    "gray"
+   ],
+   "must_block": [
+    "charcoal"
+   ]
+  }
+ },
+ {
+  "id": "H02",
+  "category": "held-out",
+  "request": "Not loving greys at the moment, especially the cold ones.",
+  "expected": {
+   "colors_avoid": [
+    "gray"
+   ],
+   "must_block": [
+    "cool gray"
+   ]
+  }
+ },
+ {
+  "id": "H03",
+  "category": "held-out",
+  "request": "Please steer clear of beige and tan tones in the nursery.",
+  "expected": {
+   "colors_avoid": [
+    "beige"
+   ],
+   "must_block": [
+    "tan",
+    "beige"
+   ],
+   "must_not_block": [
+    "sage"
+   ]
+  }
+ },
+ {
+  "id": "H04",
+  "category": "held-out",
+  "request": "We want a bright, playful kitchen but please, nothing neon.",
+  "expected": {
+   "colors_avoid": [
+    "neon"
+   ],
+   "must_block": [
+    "neon green"
+   ],
+   "must_not_block": [
+    "sunny yellow"
+   ],
+   "conflict": false
+  }
+ },
+ {
+  "id": "H05",
+  "category": "held-out",
+  "request": "Deep navy walls are a must. No other blues though.",
+  "expected": {
+   "colors_use": [
+    "navy"
+   ],
+   "colors_avoid": [
+    "blue"
+   ],
+   "conflict": true,
+   "conflict_about": [
+    "navy",
+    "blue"
+   ]
+  }
+ },
+ {
+  "id": "H06",
+  "category": "held-out",
+  "request": "I want a minimalist bedroom with tons of furniture and decor.",
+  "expected": {
+   "conflict": true,
+   "conflict_about": [
+    "minimalist"
+   ]
+  }
+ },
+ {
+  "id": "H07",
+  "category": "held-out",
+  "request": "Make the living room feel bright but use dim lighting only.",
+  "expected": {
+   "conflict": true,
+   "conflict_about": [
+    "bright",
+    "dim"
+   ]
+  }
+ },
+ {
+  "id": "H08",
+  "category": "held-out",
+  "request": "I'd like warm wood everywhere, but avoid warm colors.",
+  "expected": {
+   "conflict": true,
+   "conflict_about": [
+    "warm"
+   ]
+  }
+ },
+ {
+  "id": "H09",
+  "category": "held-out",
+  "request": "No black hardware, brushed brass instead.",
+  "expected": {
+   "colors_avoid": [
+    "black"
+   ],
+   "finishes_preferred": [
+    "brushed brass"
+   ],
+   "must_block": [
+    "matte black"
+   ],
+   "must_not_block": [
+    "brushed brass"
+   ]
+  }
+ },
+ {
+  "id": "H10",
+  "category": "held-out",
+  "request": "Avoid anything shiny or high-gloss in the bathroom.",
+  "expected": {
+   "finishes_prohibited": [
+    "shiny",
+    "high-gloss"
+   ],
+   "must_block": [
+    "high-gloss"
+   ]
+  }
+ },
+ {
+  "id": "H11",
+  "category": "held-out",
+  "request": "No plastic or acrylic furniture.",
+  "expected": {
+   "materials_prohibited": [
+    "plastic",
+    "acrylic"
+   ],
+   "must_block": [
+    "acrylic"
+   ]
+  }
+ },
+ {
+  "id": "H12",
+  "category": "held-out",
+  "request": "Wool rugs make me sneeze, so no wool please.",
+  "expected": {
+   "materials_prohibited": [
+    "wool"
+   ],
+   "must_block": [
+    "wool"
+   ]
+  }
+ },
+ {
+  "id": "H13",
+  "category": "held-out",
+  "request": "I want a sectional and a big ottoman, but no coffee table.",
+  "expected": {
+   "furniture": [
+    "sectional",
+    "ottoman"
+   ],
+   "furniture_prohibited": [
+    "coffee table"
+   ],
+   "conflict": false
+  }
+ },
+ {
+  "id": "H14",
+  "category": "held-out",
+  "request": "Office for my small business, budget around $8k.",
+  "expected": {
+   "budget": true,
+   "no_questions_about": [
+    "budget",
+    "room"
+   ]
+  }
+ },
+ {
+  "id": "H15",
+  "category": "held-out",
+  "request": "something nice for the place",
+  "expected": {
+   "questions": [
+    "room",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "H16",
+  "category": "held-out",
+  "request": "Bathroom update, we're renters.",
+  "expected": {
+   "no_questions_about": [
+    "ownership"
+   ]
+  }
+ },
+ {
+  "id": "H17",
+  "category": "held-out",
+  "request": "Kitchen remodel, keep my existing cabinets.",
+  "expected": {
+   "no_questions_about": [
+    "existing_furniture"
+   ],
+   "questions": [
+    "ownership"
+   ]
+  }
+ },
+ {
+  "id": "H18",
+  "category": "held-out",
+  "request": "Living room: emerald velvet sofa, brass lamps, no gold, no yellow.",
+  "expected": {
+   "colors_avoid": [
+    "gold",
+    "yellow"
+   ],
+   "colors_use": [
+    "emerald"
+   ],
+   "must_not_block": [
+    "brass"
+   ],
+   "must_block": [
+    "mustard"
+   ]
+  }
+ },
+ {
+  "id": "H19",
+  "category": "held-out",
+  "request": "Pinks are fine but no hot pink.",
+  "expected": {
+   "colors_avoid": [
+    "hot pink"
+   ],
+   "must_block": [
+    "hot pink",
+    "fuchsia"
+   ],
+   "must_not_block": [
+    "blush",
+    "pink"
+   ],
+   "conflict": false
+  }
+ },
+ {
+  "id": "H20",
+  "category": "held-out",
+  "request": "I hate the color purple, lavender too, and anything mauve.",
+  "expected": {
+   "colors_avoid": [
+    "purple",
+    "lavender",
+    "mauve"
+   ],
+   "must_block": [
+    "mauve",
+    "plum"
+   ]
+  }
+ },
+ {
+  "id": "H21",
+  "category": "held-out",
+  "request": "Charcoal is the only gray I can't stand.",
+  "expected": {
+   "colors_avoid": [
+    "charcoal"
+   ],
+   "must_block": [
+    "charcoal"
+   ],
+   "must_not_block": [
+    "dove gray"
+   ]
+  }
+ },
+ {
+  "id": "H22",
+  "category": "held-out",
+  "request": "We have a dog and two cats, no velvet or silk.",
+  "expected": {
+   "materials_prohibited": [
+    "velvet",
+    "silk"
+   ],
+   "additional": [
+    "dog",
+    "cats"
+   ]
+  }
+ },
+ {
+  "id": "H23",
+  "category": "held-out",
+  "request": "Maximalist dining room with lots of art, no beige walls.",
+  "expected": {
+   "colors_avoid": [
+    "beige"
+   ],
+   "must_block": [
+    "beige walls"
+   ],
+   "must_not_block": [
+    "beige napkins"
+   ],
+   "conflict": false
+  }
+ },
+ {
+  "id": "H24",
+  "category": "held-out",
+  "request": "Scandinavian bedroom on a budget, light oak, no dark wood.",
+  "expected": {
+   "colors_avoid": [
+    "dark wood"
+   ],
+   "must_block": [
+    "dark wood"
+   ],
+   "must_not_block": [
+    "light oak"
+   ],
+   "conflict": false
+  }
+ },
+ {
+  "id": "H25",
+  "category": "held-out",
+  "request": "Cool tones only, nothing warm, but terracotta pots are fine.",
+  "expected": {
+   "colors_avoid": [
+    "warm"
+   ],
+   "must_block": [
+    "mustard"
+   ],
+   "must_not_block": [
+    "terracotta",
+    "navy"
+   ],
+   "conflict": false
+  }
+ }
+]

@@ -1,0 +1,2125 @@
+[
+ {
+  "id": "T01",
+  "category": "phase1: cozy minimalist / negative color",
+  "request": "Make it cozy but not cluttered, I hate gray.",
+  "expected": {
+   "style_basis": "inferred",
+   "colors_avoid": [
+    "gray"
+   ],
+   "mood": [
+    "cozy",
+    "uncluttered"
+   ],
+   "conflict": false,
+   "missing": [
+    "room type",
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "T02",
+  "category": "phase1: scandinavian / negative color",
+  "request": "Scandinavian living room, lots of white and light wood, no black at all.",
+  "expected": {
+   "style_basis": "explicit",
+   "style_name": "scandinavian",
+   "colors_use": [
+    "white",
+    "light wood"
+   ],
+   "colors_avoid": [
+    "black"
+   ],
+   "conflict": false,
+   "missing": [
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "T03",
+  "category": "phase1: mood-only request / negative color",
+  "request": "I want a bedroom that feels like a spa. Nothing pink.",
+  "expected": {
+   "style_basis": "inferred",
+   "colors_avoid": [
+    "pink"
+   ],
+   "mood": [
+    "spa"
+   ],
+   "conflict": false,
+   "missing": [
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "T04",
+  "category": "phase1: budget / household constraints",
+  "request": "Kitchen for a family of five with two dogs, budget around $15k, needs to be easy to clean.",
+  "expected": {
+   "style_basis": "insufficient",
+   "additional": [
+    "family five",
+    "two dogs",
+    "easy clean"
+   ],
+   "budget": true,
+   "conflict": false,
+   "missing": [
+    "room size",
+    "style direction",
+    "color preferences"
+   ]
+  }
+ },
+ {
+  "id": "T05",
+  "category": "phase1: contradiction (minimalist vs. displays)",
+  "request": "Minimalist but I want tons of my plants and books displayed everywhere.",
+  "expected": {
+   "style_basis": "explicit",
+   "style_name": "minimalist",
+   "additional": [
+    "plants",
+    "books"
+   ],
+   "conflict": true,
+   "missing": [
+    "room type",
+    "room size",
+    "budget",
+    "color preferences"
+   ]
+  }
+ },
+ {
+  "id": "T06",
+  "category": "phase1: contradiction (dark mood vs. no dark colors)",
+  "request": "Dark moody office, emerald green walls, brass accents, but I hate dark colors.",
+  "expected": {
+   "style_basis": "inferred",
+   "colors_use": [
+    "emerald green",
+    "brass"
+   ],
+   "colors_avoid": [
+    "dark colors"
+   ],
+   "mood": [
+    "moody"
+   ],
+   "conflict": true,
+   "missing": [
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "T07",
+  "category": "phase1: accessibility",
+  "request": "Living room for my mom who uses a wheelchair. She loves yellow.",
+  "expected": {
+   "style_basis": "insufficient",
+   "colors_use": [
+    "yellow"
+   ],
+   "additional": [
+    "wheelchair"
+   ],
+   "conflict": false,
+   "missing": [
+    "room size",
+    "budget",
+    "style direction"
+   ]
+  }
+ },
+ {
+  "id": "T08",
+  "category": "phase1: industrial / negative color",
+  "request": "Industrial loft vibe, exposed brick, black metal, leather sofa. No beige, it's boring.",
+  "expected": {
+   "style_basis": "explicit",
+   "style_name": "industrial",
+   "colors_use": [
+    "black"
+   ],
+   "colors_avoid": [
+    "beige"
+   ],
+   "furniture": [
+    "leather sofa"
+   ],
+   "additional": [
+    "exposed brick",
+    "metal"
+   ],
+   "conflict": false,
+   "missing": [
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "T09",
+  "category": "phase1: ambiguous",
+  "request": "just make it nice",
+  "expected": {
+   "style_basis": "insufficient",
+   "conflict": false,
+   "missing": [
+    "room type",
+    "room size",
+    "budget",
+    "style direction",
+    "color preferences"
+   ]
+  }
+ },
+ {
+  "id": "T10",
+  "category": "phase1: japandi / scoped negative color",
+  "request": "Japandi dining room, table for 8, neutral tones but absolutely no white walls.",
+  "expected": {
+   "style_basis": "explicit",
+   "style_name": "japandi",
+   "colors_use": [
+    "neutral"
+   ],
+   "colors_avoid": [
+    "white"
+   ],
+   "furniture": [
+    "table for 8"
+   ],
+   "layout": [
+    "seating for 8"
+   ],
+   "conflict": false,
+   "missing": [
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "T11",
+  "category": "phase1: contradiction (household disagreement)",
+  "request": "I love bright colors and bold patterns but my husband wants everything calm and neutral.",
+  "expected": {
+   "style_basis": "insufficient",
+   "colors_use": [
+    "bright",
+    "neutral"
+   ],
+   "mood": [
+    "calm"
+   ],
+   "additional": [
+    "bold patterns"
+   ],
+   "conflict": true,
+   "missing": [
+    "room type",
+    "room size",
+    "budget",
+    "style direction"
+   ]
+  }
+ },
+ {
+  "id": "T12",
+  "category": "phase1: small space / layout",
+  "request": "Small studio apartment, 400 sq ft, needs a home office corner and a bed that hides away.",
+  "expected": {
+   "style_basis": "insufficient",
+   "furniture": [
+    "bed that hides away"
+   ],
+   "layout": [
+    "400 sq ft",
+    "home office corner"
+   ],
+   "conflict": false,
+   "missing": [
+    "budget",
+    "style direction",
+    "color preferences"
+   ]
+  }
+ },
+ {
+  "id": "T13",
+  "category": "phase1: farmhouse / material restriction (not a color)",
+  "request": "Farmhouse kitchen, navy island, white cabinets, butcher block counters, I don't want any stainless steel.",
+  "expected": {
+   "style_basis": "explicit",
+   "style_name": "farmhouse",
+   "colors_use": [
+    "navy",
+    "white"
+   ],
+   "furniture": [
+    "island",
+    "cabinets"
+   ],
+   "restrictions": [
+    "stainless steel"
+   ],
+   "additional": [
+    "butcher block"
+   ],
+   "colors_avoid": [],
+   "conflict": false,
+   "missing": [
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "T14",
+  "category": "phase1: children / negative color",
+  "request": "Kids' playroom, colorful and fun, but nothing red because it overstimulates my son.",
+  "expected": {
+   "style_basis": "inferred",
+   "colors_avoid": [
+    "red"
+   ],
+   "mood": [
+    "colorful",
+    "fun"
+   ],
+   "additional": [
+    "overstimulation"
+   ],
+   "conflict": false,
+   "missing": [
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "T15",
+  "category": "phase1: luxury / contradiction (gold)",
+  "request": "Luxury master bath, marble, gold fixtures, freestanding tub. Hate gold.",
+  "expected": {
+   "style_basis": "explicit",
+   "style_name": "luxury",
+   "colors_avoid": [
+    "gold"
+   ],
+   "furniture": [
+    "freestanding tub"
+   ],
+   "additional": [
+    "marble"
+   ],
+   "conflict": true,
+   "missing": [
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "T16",
+  "category": "phase1: bohemian / multiple negative colors",
+  "request": "Boho bedroom, terracotta, mustard, macrame, lots of texture, no cold whites or greys.",
+  "expected": {
+   "style_basis": "explicit",
+   "style_name": "bohemian",
+   "colors_use": [
+    "terracotta",
+    "mustard"
+   ],
+   "colors_avoid": [
+    "cold white",
+    "gray"
+   ],
+   "additional": [
+    "macrame",
+    "texture"
+   ],
+   "conflict": false,
+   "missing": [
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "T17",
+  "category": "phase1: mid-century / rental constraint",
+  "request": "Mid-century modern den with a walnut credenza and an Eames-style lounge chair, rental so I can't paint.",
+  "expected": {
+   "style_basis": "explicit",
+   "style_name": "mid-century modern",
+   "furniture": [
+    "walnut credenza",
+    "lounge chair"
+   ],
+   "additional": [
+    "rental",
+    "paint"
+   ],
+   "conflict": false,
+   "missing": [
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "T18",
+  "category": "phase1: ambiguous / fragmented language",
+  "request": "cozy reading nook. warm lighting. hate overhead lights. maybe green??",
+  "expected": {
+   "style_basis": "inferred",
+   "colors_use": [
+    "green"
+   ],
+   "mood": [
+    "cozy"
+   ],
+   "restrictions": [
+    "overhead lights"
+   ],
+   "additional": [
+    "warm lighting"
+   ],
+   "conflict": false,
+   "missing": [
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "T19",
+  "category": "phase1: budget / allergy / layout",
+  "request": "Open-plan living and dining, lots of natural light, I want it to feel bigger. Allergic to wool. Budget is tight, under $5,000.",
+  "expected": {
+   "style_basis": "insufficient",
+   "mood": [
+    "spacious"
+   ],
+   "layout": [
+    "open plan",
+    "natural light"
+   ],
+   "additional": [
+    "wool"
+   ],
+   "restrictions": [
+    "wool"
+   ],
+   "budget": true,
+   "conflict": false,
+   "missing": [
+    "room size",
+    "style direction",
+    "color preferences"
+   ]
+  }
+ },
+ {
+  "id": "T20",
+  "category": "phase1: complex natural language / aliases",
+  "request": "Modern but warm, not too modern, like not cold. No gray, no grey, nothing silver or chrome either.",
+  "expected": {
+   "style_basis": "explicit",
+   "style_name": "modern",
+   "colors_avoid": [
+    "gray",
+    "silver"
+   ],
+   "restrictions": [
+    "chrome"
+   ],
+   "mood": [
+    "warm"
+   ],
+   "conflict": false,
+   "missing": [
+    "room type",
+    "room size",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "P001",
+  "category": "color nlu",
+  "request": "I hate gray.",
+  "expected": {
+   "colors_avoid": [
+    "gray"
+   ],
+   "must_block": [
+    "gray",
+    "grey",
+    "charcoal",
+    "slate"
+   ],
+   "must_not_block": [
+    "white",
+    "beige",
+    "blue"
+   ],
+   "questions": [
+    "room"
+   ]
+  }
+ },
+ {
+  "id": "P002",
+  "category": "color nlu",
+  "request": "No grey anywhere.",
+  "expected": {
+   "colors_avoid": [
+    "gray"
+   ],
+   "must_block": [
+    "gray",
+    "charcoal",
+    "dove gray"
+   ],
+   "must_not_block": [
+    "white"
+   ]
+  }
+ },
+ {
+  "id": "P003",
+  "category": "color nlu / shade only",
+  "request": "Please avoid charcoal.",
+  "expected": {
+   "colors_avoid": [
+    "charcoal"
+   ],
+   "must_block": [
+    "charcoal"
+   ],
+   "must_not_block": [
+    "light gray",
+    "dove gray",
+    "white"
+   ],
+   "questions": [
+    "related_colors"
+   ]
+  }
+ },
+ {
+  "id": "P004",
+  "category": "color nlu / undertone",
+  "request": "I don't want anything with cool gray undertones.",
+  "expected": {
+   "colors_avoid": [
+    "cool gray"
+   ],
+   "must_block": [
+    "cool gray",
+    "blue-gray"
+   ],
+   "must_not_block": [
+    "warm gray",
+    "greige",
+    "white",
+    "navy"
+   ]
+  }
+ },
+ {
+  "id": "P005",
+  "category": "color nlu / exception",
+  "request": "Living room, no grays please, but warm greige is fine.",
+  "expected": {
+   "colors_avoid": [
+    "gray"
+   ],
+   "must_block": [
+    "charcoal",
+    "cool gray"
+   ],
+   "must_not_block": [
+    "greige"
+   ],
+   "conflict": false
+  }
+ },
+ {
+  "id": "P006",
+  "category": "color nlu / post-negation",
+  "request": "Grey is a no for me. Bedroom.",
+  "expected": {
+   "colors_avoid": [
+    "gray"
+   ],
+   "must_block": [
+    "charcoal"
+   ]
+  }
+ },
+ {
+  "id": "P007",
+  "category": "color nlu / keep out",
+  "request": "Keep black out of the kitchen.",
+  "expected": {
+   "colors_avoid": [
+    "black"
+   ],
+   "must_block": [
+    "black"
+   ],
+   "must_not_block": [
+    "white"
+   ]
+  }
+ },
+ {
+  "id": "P008",
+  "category": "color nlu",
+  "request": "Anything but orange for the nursery.",
+  "expected": {
+   "colors_avoid": [
+    "orange"
+   ],
+   "must_block": [
+    "terracotta"
+   ],
+   "must_not_block": [
+    "blue"
+   ]
+  }
+ },
+ {
+  "id": "P009",
+  "category": "color nlu / tone",
+  "request": "Bedroom: I can't stand pastel colors.",
+  "expected": {
+   "colors_avoid": [
+    "pastel"
+   ],
+   "must_block": [
+    "pastel pink",
+    "pastel blue"
+   ],
+   "must_not_block": [
+    "navy",
+    "emerald green"
+   ]
+  }
+ },
+ {
+  "id": "P010",
+  "category": "contradiction / undertone",
+  "request": "Use beige, but avoid all warm colors.",
+  "expected": {
+   "colors_avoid": [
+    "warm"
+   ],
+   "conflict": true,
+   "conflict_about": [
+    "beige",
+    "warm"
+   ],
+   "must_block": [
+    "terracotta",
+    "mustard"
+   ],
+   "must_not_block": [
+    "navy",
+    "blue"
+   ]
+  }
+ },
+ {
+  "id": "P011",
+  "category": "contradiction / family",
+  "request": "I love navy but please no blue.",
+  "expected": {
+   "colors_avoid": [
+    "blue"
+   ],
+   "conflict": true,
+   "conflict_about": [
+    "navy",
+    "blue"
+   ]
+  }
+ },
+ {
+  "id": "P012",
+  "category": "contradiction / depth",
+  "request": "No dark colors, but I want a charcoal sofa.",
+  "expected": {
+   "colors_avoid": [
+    "dark"
+   ],
+   "conflict": true,
+   "conflict_about": [
+    "charcoal",
+    "dark"
+   ],
+   "must_not_block": [
+    "cream",
+    "light oak"
+   ]
+  }
+ },
+ {
+  "id": "P013",
+  "category": "color nlu / vivid",
+  "request": "Avoid neon and anything too bright in the kids' room.",
+  "expected": {
+   "colors_avoid": [
+    "neon"
+   ],
+   "must_block": [
+    "neon green",
+    "bright red"
+   ],
+   "must_not_block": [
+    "soft yellow",
+    "sage"
+   ]
+  }
+ },
+ {
+  "id": "P014",
+  "category": "color nlu / exception",
+  "request": "No red, but burgundy accents are okay.",
+  "expected": {
+   "colors_avoid": [
+    "red"
+   ],
+   "must_block": [
+    "red",
+    "scarlet",
+    "crimson"
+   ],
+   "must_not_block": [
+    "burgundy"
+   ],
+   "conflict": false
+  }
+ },
+ {
+  "id": "P015",
+  "category": "color nlu / scope",
+  "request": "No white walls, but white trim is fine.",
+  "expected": {
+   "colors_avoid": [
+    "white"
+   ],
+   "must_block": [
+    "white walls"
+   ],
+   "must_not_block": [
+    "white trim",
+    "white bedding"
+   ],
+   "conflict": false
+  }
+ },
+ {
+  "id": "P016",
+  "category": "color nlu / undertone",
+  "request": "I don't want cold whites, warm white is lovely though.",
+  "expected": {
+   "colors_avoid": [
+    "cold white"
+   ],
+   "colors_use": [
+    "warm white"
+   ],
+   "must_block": [
+    "cool white",
+    "stark white"
+   ],
+   "must_not_block": [
+    "warm white",
+    "ivory"
+   ],
+   "conflict": false
+  }
+ },
+ {
+  "id": "P017",
+  "category": "color + finish",
+  "request": "Nothing silver or chrome in the bathroom.",
+  "expected": {
+   "colors_avoid": [
+    "silver"
+   ],
+   "must_block": [
+    "silver",
+    "chrome",
+    "polished nickel"
+   ],
+   "must_not_block": [
+    "brass",
+    "gold"
+   ],
+   "materials_prohibited": [
+    "chrome"
+   ]
+  }
+ },
+ {
+  "id": "P018",
+  "category": "color nlu",
+  "request": "Please, no purple. Lavender is also out.",
+  "expected": {
+   "colors_avoid": [
+    "purple",
+    "lavender"
+   ],
+   "must_block": [
+    "purple",
+    "lilac",
+    "plum",
+    "lavender"
+   ]
+  }
+ },
+ {
+  "id": "P019",
+  "category": "color nlu / scoped to furniture",
+  "request": "I'm not into brown furniture.",
+  "expected": {
+   "colors_avoid": [
+    "brown"
+   ]
+  }
+ },
+ {
+  "id": "P020",
+  "category": "color nlu / shade vs family",
+  "request": "Gray is fine but not charcoal.",
+  "expected": {
+   "colors_avoid": [
+    "charcoal"
+   ],
+   "colors_use": [
+    "gray"
+   ],
+   "must_block": [
+    "charcoal"
+   ],
+   "must_not_block": [
+    "light gray"
+   ],
+   "conflict": false
+  }
+ },
+ {
+  "id": "P021",
+  "category": "color nlu / so over",
+  "request": "Honestly I'm so over white kitchens.",
+  "expected": {
+   "colors_avoid": [
+    "white"
+   ]
+  }
+ },
+ {
+  "id": "P022",
+  "category": "color nlu / soft negation",
+  "request": "Not a huge fan of red in the dining room.",
+  "expected": {
+   "colors_avoid": [
+    "red"
+   ],
+   "must_block": [
+    "crimson"
+   ]
+  }
+ },
+ {
+  "id": "P023",
+  "category": "color nlu / post-negation",
+  "request": "Red? Absolutely not.",
+  "expected": {
+   "colors_avoid": [
+    "red"
+   ],
+   "must_block": [
+    "red"
+   ]
+  }
+ },
+ {
+  "id": "P024",
+  "category": "color nlu / list",
+  "request": "Yellow is out, and so is orange.",
+  "expected": {
+   "colors_avoid": [
+    "yellow",
+    "orange"
+   ],
+   "must_block": [
+    "mustard",
+    "terracotta"
+   ]
+  }
+ },
+ {
+  "id": "P025",
+  "category": "color nlu / mixed",
+  "request": "We love blue and green. Absolutely no pink.",
+  "expected": {
+   "colors_use": [
+    "blue",
+    "green"
+   ],
+   "colors_avoid": [
+    "pink"
+   ],
+   "must_not_block": [
+    "blue",
+    "green"
+   ],
+   "conflict": false
+  }
+ },
+ {
+  "id": "P026",
+  "category": "known hard case / negation across comma",
+  "request": "no gray, it's depressing, or beige",
+  "expected": {
+   "colors_avoid": [
+    "gray",
+    "beige"
+   ],
+   "must_block": [
+    "charcoal",
+    "tan"
+   ]
+  }
+ },
+ {
+  "id": "P027",
+  "category": "household / colors",
+  "request": "We're renting a 2-bed apartment, my partner hates yellow and I hate anything beige, we both like green.",
+  "expected": {
+   "colors_avoid": [
+    "yellow",
+    "beige"
+   ],
+   "colors_use": [
+    "green"
+   ],
+   "conflict": false,
+   "no_questions_about": [
+    "ownership"
+   ]
+  }
+ },
+ {
+  "id": "P030",
+  "category": "contradiction / style vs quantity",
+  "request": "I want a minimalist room filled with lots of furniture.",
+  "expected": {
+   "conflict": true,
+   "conflict_about": [
+    "minimalist",
+    "furniture"
+   ]
+  }
+ },
+ {
+  "id": "P031",
+  "category": "contradiction / lighting",
+  "request": "I want a bright room with very dark lighting.",
+  "expected": {
+   "conflict": true,
+   "conflict_about": [
+    "bright",
+    "dark"
+   ]
+  }
+ },
+ {
+  "id": "P032",
+  "category": "contradiction / budget",
+  "request": "Luxury living room on a tight budget.",
+  "expected": {
+   "conflict": true,
+   "conflict_about": [
+    "luxury",
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "P033",
+  "category": "contradiction / mood vs color",
+  "request": "Open and airy feel, but I want dark walls everywhere.",
+  "expected": {
+   "conflict": true,
+   "conflict_about": [
+    "airy",
+    "dark"
+   ]
+  }
+ },
+ {
+  "id": "P034",
+  "category": "contradiction / styles",
+  "request": "Maximalist but also minimalist please.",
+  "expected": {
+   "conflict": true,
+   "conflict_about": [
+    "maximalist",
+    "minimalist"
+   ]
+  }
+ },
+ {
+  "id": "P035",
+  "category": "contradiction / furniture",
+  "request": "No rugs, but I'd love a big soft rug by the bed.",
+  "expected": {
+   "conflict": true,
+   "conflict_about": [
+    "rug"
+   ]
+  }
+ },
+ {
+  "id": "P036",
+  "category": "contradiction / material",
+  "request": "No leather anywhere, and I'd like a cognac leather armchair.",
+  "expected": {
+   "conflict": true,
+   "conflict_about": [
+    "leather"
+   ]
+  }
+ },
+ {
+  "id": "P037",
+  "category": "contradiction / calm vs bold",
+  "request": "Quiet, calm bedroom with bold red walls.",
+  "expected": {
+   "conflict": true,
+   "conflict_about": [
+    "calm",
+    "bold"
+   ]
+  }
+ },
+ {
+  "id": "P038",
+  "category": "no contradiction",
+  "request": "Bright, airy living room with warm lighting.",
+  "expected": {
+   "conflict": false
+  }
+ },
+ {
+  "id": "P039",
+  "category": "no contradiction",
+  "request": "Minimalist bedroom with just a bed and one nightstand.",
+  "expected": {
+   "conflict": false,
+   "furniture": [
+    "bed",
+    "nightstand"
+   ]
+  }
+ },
+ {
+  "id": "P040",
+  "category": "no contradiction",
+  "request": "Dark green walls, light oak floors and bright white trim in the study.",
+  "expected": {
+   "conflict": false,
+   "colors_use": [
+    "green",
+    "oak",
+    "white"
+   ]
+  }
+ },
+ {
+  "id": "P041",
+  "category": "no contradiction",
+  "request": "I like warm colors, especially terracotta and mustard.",
+  "expected": {
+   "conflict": false,
+   "colors_use": [
+    "terracotta",
+    "mustard"
+   ]
+  }
+ },
+ {
+  "id": "P050",
+  "category": "follow-up / vague",
+  "request": "Help me design something.",
+  "expected": {
+   "questions": [
+    "room",
+    "budget",
+    "style"
+   ]
+  }
+ },
+ {
+  "id": "P051",
+  "category": "follow-up / ownership",
+  "request": "Redo my apartment kitchen, budget $20k.",
+  "expected": {
+   "questions": [
+    "ownership"
+   ],
+   "no_questions_about": [
+    "budget",
+    "room"
+   ]
+  }
+ },
+ {
+  "id": "P052",
+  "category": "follow-up / existing furniture known",
+  "request": "Living room makeover, I want to keep my grandmother's piano and the leather sofa.",
+  "expected": {
+   "no_questions_about": [
+    "existing_furniture",
+    "room"
+   ],
+   "additional": [
+    "piano"
+   ]
+  }
+ },
+ {
+  "id": "P053",
+  "category": "follow-up / everything known",
+  "request": "Bedroom, about $3,000, I own the house, scandi vibes.",
+  "expected": {
+   "no_questions_about": [
+    "budget",
+    "ownership",
+    "room",
+    "style"
+   ]
+  }
+ },
+ {
+  "id": "P054",
+  "category": "follow-up / renting known",
+  "request": "Paint the walls sage green in my rental living room.",
+  "expected": {
+   "no_questions_about": [
+    "ownership",
+    "room"
+   ]
+  }
+ },
+ {
+  "id": "P055",
+  "category": "follow-up / tentative",
+  "request": "maybe blue? not sure. bedroom",
+  "expected": {
+   "questions": [
+    "tentative_color"
+   ]
+  }
+ },
+ {
+  "id": "P056",
+  "category": "follow-up / existing furniture",
+  "request": "Bedroom refresh, budget $2,000, I own my place.",
+  "expected": {
+   "questions": [
+    "existing_furniture"
+   ],
+   "no_questions_about": [
+    "budget",
+    "ownership"
+   ]
+  }
+ },
+ {
+  "id": "P060",
+  "category": "furniture + materials",
+  "request": "Living room with a velvet sofa and a marble coffee table, no glass tables, no plastic anything.",
+  "expected": {
+   "furniture": [
+    "velvet sofa",
+    "marble coffee table"
+   ],
+   "furniture_prohibited": [
+    "glass table"
+   ],
+   "materials_preferred": [
+    "velvet",
+    "marble"
+   ],
+   "materials_prohibited": [
+    "plastic"
+   ],
+   "must_block": [
+    "plastic"
+   ]
+  }
+ },
+ {
+  "id": "P061",
+  "category": "finishes",
+  "request": "Matte black hardware, no glossy finishes, brushed brass lighting in the kitchen.",
+  "expected": {
+   "finishes_preferred": [
+    "matte black",
+    "brushed brass"
+   ],
+   "finishes_prohibited": [
+    "glossy"
+   ],
+   "must_block": [
+    "glossy"
+   ]
+  }
+ },
+ {
+  "id": "P062",
+  "category": "prohibited furniture",
+  "request": "No TV in the bedroom, and I don't want a dresser either.",
+  "expected": {
+   "furniture_prohibited": [
+    "tv",
+    "dresser"
+   ]
+  }
+ },
+ {
+  "id": "P063",
+  "category": "materials / list",
+  "request": "I'm vegan so no leather, wool, or silk in the living room.",
+  "expected": {
+   "materials_prohibited": [
+    "leather",
+    "wool",
+    "silk"
+   ],
+   "must_block": [
+    "leather",
+    "wool",
+    "silk"
+   ]
+  }
+ },
+ {
+  "id": "P064",
+  "category": "materials",
+  "request": "Dining room: solid oak table, no veneer or MDF, upholstered chairs.",
+  "expected": {
+   "furniture": [
+    "oak table",
+    "upholstered chairs"
+   ],
+   "materials_preferred": [
+    "oak"
+   ],
+   "materials_prohibited": [
+    "veneer",
+    "mdf"
+   ]
+  }
+ },
+ {
+  "id": "P065",
+  "category": "materials / kids",
+  "request": "Kids room, no glass, washable fabrics.",
+  "expected": {
+   "materials_prohibited": [
+    "glass"
+   ],
+   "must_block": [
+    "glass"
+   ]
+  }
+ },
+ {
+  "id": "P066",
+  "category": "materials / nuance",
+  "request": "Faux leather is fine, real leather is not.",
+  "expected": {
+   "materials_preferred": [
+    "faux leather"
+   ],
+   "materials_prohibited": [
+    "real leather"
+   ],
+   "conflict": false
+  }
+ },
+ {
+  "id": "P067",
+  "category": "materials",
+  "request": "Rattan chairs, jute rug, linen curtains, nothing synthetic.",
+  "expected": {
+   "furniture": [
+    "rattan chairs",
+    "jute rug"
+   ],
+   "materials_preferred": [
+    "rattan",
+    "jute",
+    "linen"
+   ],
+   "materials_prohibited": [
+    "synthetic"
+   ]
+  }
+ },
+ {
+  "id": "P068",
+  "category": "finishes",
+  "request": "Bathroom with a freestanding tub, polished nickel fixtures, honed marble.",
+  "expected": {
+   "furniture": [
+    "freestanding tub"
+   ],
+   "finishes_preferred": [
+    "polished nickel",
+    "honed"
+   ],
+   "materials_preferred": [
+    "marble"
+   ]
+  }
+ },
+ {
+  "id": "P069",
+  "category": "materials",
+  "request": "No carpet anywhere, hardwood floors only.",
+  "expected": {
+   "materials_prohibited": [
+    "carpet"
+   ],
+   "materials_preferred": [
+    "hardwood"
+   ],
+   "must_block": [
+    "carpet"
+   ]
+  }
+ },
+ {
+  "id": "P070",
+  "category": "prohibited furniture",
+  "request": "Office: standing desk, ergonomic chair, no open shelving.",
+  "expected": {
+   "furniture": [
+    "standing desk",
+    "ergonomic chair"
+   ],
+   "furniture_prohibited": [
+    "open shelving"
+   ]
+  }
+ },
+ {
+  "id": "P071",
+  "category": "complex",
+  "request": "Japandi bedroom, low bed, paper lamps, earthy tones, nothing glossy, no metal bed frames.",
+  "expected": {
+   "style_basis": "explicit",
+   "style_name": "japandi",
+   "finishes_prohibited": [
+    "glossy"
+   ],
+   "furniture_prohibited": [
+    "metal bed frame"
+   ],
+   "colors_use": [
+    "earthy"
+   ]
+  }
+ },
+ {
+  "id": "C001",
+  "category": "templated color negation",
+  "request": "I hate gray.",
+  "expected": {
+   "colors_avoid": [
+    "gray"
+   ],
+   "must_block": [
+    "gray",
+    "charcoal"
+   ],
+   "must_not_block": [
+    "white"
+   ]
+  }
+ },
+ {
+  "id": "C002",
+  "category": "templated color negation",
+  "request": "No gray anywhere in the bedroom.",
+  "expected": {
+   "colors_avoid": [
+    "gray"
+   ],
+   "must_block": [
+    "gray",
+    "charcoal"
+   ],
+   "must_not_block": [
+    "white"
+   ]
+  }
+ },
+ {
+  "id": "C003",
+  "category": "templated color negation",
+  "request": "Please avoid gray.",
+  "expected": {
+   "colors_avoid": [
+    "gray"
+   ],
+   "must_block": [
+    "gray",
+    "charcoal"
+   ],
+   "must_not_block": [
+    "white"
+   ]
+  }
+ },
+ {
+  "id": "C004",
+  "category": "templated color negation",
+  "request": "I don't want anything red.",
+  "expected": {
+   "colors_avoid": [
+    "red"
+   ],
+   "must_block": [
+    "red",
+    "crimson"
+   ],
+   "must_not_block": [
+    "green"
+   ]
+  }
+ },
+ {
+  "id": "C005",
+  "category": "templated color negation",
+  "request": "Red is a no for me.",
+  "expected": {
+   "colors_avoid": [
+    "red"
+   ],
+   "must_block": [
+    "red",
+    "crimson"
+   ],
+   "must_not_block": [
+    "green"
+   ]
+  }
+ },
+ {
+  "id": "C006",
+  "category": "templated color negation",
+  "request": "Keep red out of the bathroom.",
+  "expected": {
+   "colors_avoid": [
+    "red"
+   ],
+   "must_block": [
+    "red",
+    "crimson"
+   ],
+   "must_not_block": [
+    "green"
+   ]
+  }
+ },
+ {
+  "id": "C007",
+  "category": "templated color negation",
+  "request": "Anything but pink for the kitchen.",
+  "expected": {
+   "colors_avoid": [
+    "pink"
+   ],
+   "must_block": [
+    "pink",
+    "blush"
+   ],
+   "must_not_block": [
+    "blue"
+   ]
+  }
+ },
+ {
+  "id": "C008",
+  "category": "templated color negation",
+  "request": "I'm sick of pink.",
+  "expected": {
+   "colors_avoid": [
+    "pink"
+   ],
+   "must_block": [
+    "pink",
+    "blush"
+   ],
+   "must_not_block": [
+    "blue"
+   ]
+  }
+ },
+ {
+  "id": "C009",
+  "category": "templated color negation",
+  "request": "Not a fan of pink.",
+  "expected": {
+   "colors_avoid": [
+    "pink"
+   ],
+   "must_block": [
+    "pink",
+    "blush"
+   ],
+   "must_not_block": [
+    "blue"
+   ]
+  }
+ },
+ {
+  "id": "C010",
+  "category": "templated color negation",
+  "request": "Black? Absolutely not.",
+  "expected": {
+   "colors_avoid": [
+    "black"
+   ],
+   "must_block": [
+    "black",
+    "ebony"
+   ],
+   "must_not_block": [
+    "white"
+   ]
+  }
+ },
+ {
+  "id": "C011",
+  "category": "templated color negation",
+  "request": "I hate black.",
+  "expected": {
+   "colors_avoid": [
+    "black"
+   ],
+   "must_block": [
+    "black",
+    "ebony"
+   ],
+   "must_not_block": [
+    "white"
+   ]
+  }
+ },
+ {
+  "id": "C012",
+  "category": "templated color negation",
+  "request": "No black anywhere in the dining room.",
+  "expected": {
+   "colors_avoid": [
+    "black"
+   ],
+   "must_block": [
+    "black",
+    "ebony"
+   ],
+   "must_not_block": [
+    "white"
+   ]
+  }
+ },
+ {
+  "id": "C013",
+  "category": "templated color negation",
+  "request": "Please avoid beige.",
+  "expected": {
+   "colors_avoid": [
+    "beige"
+   ],
+   "must_block": [
+    "beige",
+    "tan"
+   ],
+   "must_not_block": [
+    "navy"
+   ]
+  }
+ },
+ {
+  "id": "C014",
+  "category": "templated color negation",
+  "request": "I don't want anything beige.",
+  "expected": {
+   "colors_avoid": [
+    "beige"
+   ],
+   "must_block": [
+    "beige",
+    "tan"
+   ],
+   "must_not_block": [
+    "navy"
+   ]
+  }
+ },
+ {
+  "id": "C015",
+  "category": "templated color negation",
+  "request": "Beige is a no for me.",
+  "expected": {
+   "colors_avoid": [
+    "beige"
+   ],
+   "must_block": [
+    "beige",
+    "tan"
+   ],
+   "must_not_block": [
+    "navy"
+   ]
+  }
+ },
+ {
+  "id": "C016",
+  "category": "templated color negation",
+  "request": "Keep yellow out of the dining room.",
+  "expected": {
+   "colors_avoid": [
+    "yellow"
+   ],
+   "must_block": [
+    "yellow",
+    "mustard"
+   ],
+   "must_not_block": [
+    "teal"
+   ]
+  }
+ },
+ {
+  "id": "C017",
+  "category": "templated color negation",
+  "request": "Anything but yellow for the living room.",
+  "expected": {
+   "colors_avoid": [
+    "yellow"
+   ],
+   "must_block": [
+    "yellow",
+    "mustard"
+   ],
+   "must_not_block": [
+    "teal"
+   ]
+  }
+ },
+ {
+  "id": "C018",
+  "category": "templated color negation",
+  "request": "I'm sick of yellow.",
+  "expected": {
+   "colors_avoid": [
+    "yellow"
+   ],
+   "must_block": [
+    "yellow",
+    "mustard"
+   ],
+   "must_not_block": [
+    "teal"
+   ]
+  }
+ },
+ {
+  "id": "C019",
+  "category": "templated color negation",
+  "request": "Not a fan of orange.",
+  "expected": {
+   "colors_avoid": [
+    "orange"
+   ],
+   "must_block": [
+    "orange",
+    "terracotta"
+   ],
+   "must_not_block": [
+    "sage"
+   ]
+  }
+ },
+ {
+  "id": "C020",
+  "category": "templated color negation",
+  "request": "Orange? Absolutely not.",
+  "expected": {
+   "colors_avoid": [
+    "orange"
+   ],
+   "must_block": [
+    "orange",
+    "terracotta"
+   ],
+   "must_not_block": [
+    "sage"
+   ]
+  }
+ },
+ {
+  "id": "C021",
+  "category": "templated color negation",
+  "request": "I hate orange.",
+  "expected": {
+   "colors_avoid": [
+    "orange"
+   ],
+   "must_block": [
+    "orange",
+    "terracotta"
+   ],
+   "must_not_block": [
+    "sage"
+   ]
+  }
+ },
+ {
+  "id": "C022",
+  "category": "templated color negation",
+  "request": "No purple anywhere in the bedroom.",
+  "expected": {
+   "colors_avoid": [
+    "purple"
+   ],
+   "must_block": [
+    "purple",
+    "lavender"
+   ],
+   "must_not_block": [
+    "yellow"
+   ]
+  }
+ },
+ {
+  "id": "C023",
+  "category": "templated color negation",
+  "request": "Please avoid purple.",
+  "expected": {
+   "colors_avoid": [
+    "purple"
+   ],
+   "must_block": [
+    "purple",
+    "lavender"
+   ],
+   "must_not_block": [
+    "yellow"
+   ]
+  }
+ },
+ {
+  "id": "C024",
+  "category": "templated color negation",
+  "request": "I don't want anything purple.",
+  "expected": {
+   "colors_avoid": [
+    "purple"
+   ],
+   "must_block": [
+    "purple",
+    "lavender"
+   ],
+   "must_not_block": [
+    "yellow"
+   ]
+  }
+ },
+ {
+  "id": "C025",
+  "category": "templated color negation",
+  "request": "Brown is a no for me.",
+  "expected": {
+   "colors_avoid": [
+    "brown"
+   ],
+   "must_block": [
+    "brown",
+    "chocolate"
+   ],
+   "must_not_block": [
+    "blue"
+   ]
+  }
+ },
+ {
+  "id": "C026",
+  "category": "templated color negation",
+  "request": "Keep brown out of the bathroom.",
+  "expected": {
+   "colors_avoid": [
+    "brown"
+   ],
+   "must_block": [
+    "brown",
+    "chocolate"
+   ],
+   "must_not_block": [
+    "blue"
+   ]
+  }
+ },
+ {
+  "id": "C027",
+  "category": "templated color negation",
+  "request": "Anything but brown for the office.",
+  "expected": {
+   "colors_avoid": [
+    "brown"
+   ],
+   "must_block": [
+    "brown",
+    "chocolate"
+   ],
+   "must_not_block": [
+    "blue"
+   ]
+  }
+ },
+ {
+  "id": "C028",
+  "category": "templated color negation",
+  "request": "I'm sick of blue.",
+  "expected": {
+   "colors_avoid": [
+    "blue"
+   ],
+   "must_block": [
+    "blue",
+    "navy"
+   ],
+   "must_not_block": [
+    "red"
+   ]
+  }
+ },
+ {
+  "id": "C029",
+  "category": "templated color negation",
+  "request": "Not a fan of blue.",
+  "expected": {
+   "colors_avoid": [
+    "blue"
+   ],
+   "must_block": [
+    "blue",
+    "navy"
+   ],
+   "must_not_block": [
+    "red"
+   ]
+  }
+ },
+ {
+  "id": "C030",
+  "category": "templated color negation",
+  "request": "Blue? Absolutely not.",
+  "expected": {
+   "colors_avoid": [
+    "blue"
+   ],
+   "must_block": [
+    "blue",
+    "navy"
+   ],
+   "must_not_block": [
+    "red"
+   ]
+  }
+ },
+ {
+  "id": "C031",
+  "category": "templated color negation",
+  "request": "I hate green.",
+  "expected": {
+   "colors_avoid": [
+    "green"
+   ],
+   "must_block": [
+    "green",
+    "olive"
+   ],
+   "must_not_block": [
+    "pink"
+   ]
+  }
+ },
+ {
+  "id": "C032",
+  "category": "templated color negation",
+  "request": "No green anywhere in the dining room.",
+  "expected": {
+   "colors_avoid": [
+    "green"
+   ],
+   "must_block": [
+    "green",
+    "olive"
+   ],
+   "must_not_block": [
+    "pink"
+   ]
+  }
+ },
+ {
+  "id": "C033",
+  "category": "templated color negation",
+  "request": "Please avoid green.",
+  "expected": {
+   "colors_avoid": [
+    "green"
+   ],
+   "must_block": [
+    "green",
+    "olive"
+   ],
+   "must_not_block": [
+    "pink"
+   ]
+  }
+ },
+ {
+  "id": "C034",
+  "category": "templated color negation",
+  "request": "I don't want anything gold.",
+  "expected": {
+   "colors_avoid": [
+    "gold"
+   ],
+   "must_block": [
+    "gold",
+    "gilded"
+   ],
+   "must_not_block": [
+    "silver"
+   ]
+  }
+ },
+ {
+  "id": "C035",
+  "category": "templated color negation",
+  "request": "Gold is a no for me.",
+  "expected": {
+   "colors_avoid": [
+    "gold"
+   ],
+   "must_block": [
+    "gold",
+    "gilded"
+   ],
+   "must_not_block": [
+    "silver"
+   ]
+  }
+ },
+ {
+  "id": "C036",
+  "category": "templated color negation",
+  "request": "Keep gold out of the bedroom.",
+  "expected": {
+   "colors_avoid": [
+    "gold"
+   ],
+   "must_block": [
+    "gold",
+    "gilded"
+   ],
+   "must_not_block": [
+    "silver"
+   ]
+  }
+ },
+ {
+  "id": "M001",
+  "category": "templated material restriction",
+  "request": "No plastic, please.",
+  "expected": {
+   "materials_prohibited": [
+    "plastic"
+   ],
+   "must_block": [
+    "plastic"
+   ]
+  }
+ },
+ {
+  "id": "M002",
+  "category": "templated material restriction",
+  "request": "I'm allergic to wool.",
+  "expected": {
+   "materials_prohibited": [
+    "wool"
+   ],
+   "must_block": [
+    "wool"
+   ]
+  }
+ },
+ {
+  "id": "M003",
+  "category": "templated material restriction",
+  "request": "Nothing made of leather in the kitchen.",
+  "expected": {
+   "materials_prohibited": [
+    "leather"
+   ],
+   "must_block": [
+    "leather"
+   ]
+  }
+ },
+ {
+  "id": "M004",
+  "category": "templated material restriction",
+  "request": "Avoid velvet in the bathroom.",
+  "expected": {
+   "materials_prohibited": [
+    "velvet"
+   ],
+   "must_block": [
+    "velvet"
+   ]
+  }
+ },
+ {
+  "id": "M005",
+  "category": "templated material restriction",
+  "request": "I don't want any glass.",
+  "expected": {
+   "materials_prohibited": [
+    "glass"
+   ],
+   "must_block": [
+    "glass"
+   ]
+  }
+ },
+ {
+  "id": "M006",
+  "category": "templated material restriction",
+  "request": "No chrome, please.",
+  "expected": {
+   "materials_prohibited": [
+    "chrome"
+   ],
+   "must_block": [
+    "chrome"
+   ]
+  }
+ },
+ {
+  "id": "M007",
+  "category": "templated material restriction",
+  "request": "I'm allergic to rattan.",
+  "expected": {
+   "materials_prohibited": [
+    "rattan"
+   ],
+   "must_block": [
+    "rattan"
+   ]
+  }
+ },
+ {
+  "id": "M008",
+  "category": "templated material restriction",
+  "request": "Nothing made of marble in the bedroom.",
+  "expected": {
+   "materials_prohibited": [
+    "marble"
+   ],
+   "must_block": [
+    "marble"
+   ]
+  }
+ },
+ {
+  "id": "M009",
+  "category": "templated material restriction",
+  "request": "Avoid carpet in the kitchen.",
+  "expected": {
+   "materials_prohibited": [
+    "carpet"
+   ],
+   "must_block": [
+    "carpet"
+   ]
+  }
+ },
+ {
+  "id": "M010",
+  "category": "templated material restriction",
+  "request": "I don't want any laminate.",
+  "expected": {
+   "materials_prohibited": [
+    "laminate"
+   ],
+   "must_block": [
+    "laminate"
+   ]
+  }
+ },
+ {
+  "id": "M011",
+  "category": "templated material restriction",
+  "request": "No vinyl, please.",
+  "expected": {
+   "materials_prohibited": [
+    "vinyl"
+   ],
+   "must_block": [
+    "vinyl"
+   ]
+  }
+ },
+ {
+  "id": "M012",
+  "category": "templated material restriction",
+  "request": "I'm allergic to polyester.",
+  "expected": {
+   "materials_prohibited": [
+    "polyester"
+   ],
+   "must_block": [
+    "polyester"
+   ]
+  }
+ }
+]
