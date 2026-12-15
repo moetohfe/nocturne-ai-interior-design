@@ -46,6 +46,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
@@ -54,7 +55,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 # 2. CONFIGURATION
 # =====================================================================================
 APP_NAME = "Interior Design Brief Generator"
-APP_VERSION = "3.0.0"
+APP_VERSION = "3.1.0"
 BASE_DIR = Path(__file__).resolve().parent
 
 load_dotenv(BASE_DIR / ".env")
@@ -77,6 +78,7 @@ class Settings:
     max_request_chars: int = 2000
     cors_origins: tuple[str, ...] = ("http://localhost:5173", "http://127.0.0.1:5173")
     frontend_dist: str = str(BASE_DIR / "frontend" / "dist")
+    rate_limit_per_minute: int = 120
     eval_cases_path: str = str(BASE_DIR / "eval_cases.json")
 
     @classmethod
@@ -103,6 +105,7 @@ class Settings:
             cors_origins=tuple(o.strip() for o in os.getenv(
                 "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip() and o.strip() != "*"),
             frontend_dist=os.getenv("FRONTEND_DIST", str(BASE_DIR / "frontend" / "dist")),
+            rate_limit_per_minute=int(env_float("RATE_LIMIT_PER_MINUTE", 120)),
             eval_cases_path=os.getenv("EVAL_CASES_PATH", str(BASE_DIR / "eval_cases.json")),
         )
 
@@ -2195,6 +2198,54 @@ def info() -> dict[str, Any]:
     }
 
 
+class RateLimiter:
+    """Small in-memory sliding-window limit per client IP for the public POST endpoints.
+
+    One process on a free host needs no shared store; a value of 0 turns the limit off.
+    """
+
+    def __init__(self, per_minute: int, window_seconds: float = 60.0) -> None:
+        self.per_minute = per_minute
+        self.window = window_seconds
+        self.hits: dict[str, list[float]] = {}
+
+    def allow(self, client: str, now: Optional[float] = None) -> bool:
+        if self.per_minute <= 0:
+            return True
+        now = time.monotonic() if now is None else now
+        recent = [t for t in self.hits.get(client, []) if now - t < self.window]
+        allowed = len(recent) < self.per_minute
+        if allowed:
+            recent.append(now)
+        self.hits[client] = recent
+        if len(self.hits) > 10000:   # forget idle clients so memory stays bounded
+            self.hits = {k: v for k, v in self.hits.items() if v and now - v[-1] < self.window}
+        return allowed
+
+
+RATE_LIMITER = RateLimiter(SETTINGS.rate_limit_per_minute)
+
+
+def client_ip(request: Request) -> str:
+    """The visitor's IP. Behind a host's proxy, uvicorn's --proxy-headers fills request.client from X-Forwarded-For."""
+    return request.client.host if request.client else "unknown"
+
+
+@app.middleware("http")
+async def rate_limit_and_headers(request: Request, call_next: Callable) -> Any:
+    """Limit POSTs to /api per visitor and add basic security headers to every response."""
+    if request.method == "POST" and request.url.path.startswith("/api/") and not RATE_LIMITER.allow(client_ip(request)):
+        response: Any = JSONResponse(status_code=429, content={
+            "error": "rate_limited", "details": "Too many requests. Please wait a minute and try again."})
+    else:
+        response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    return response
+
+
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(SETTINGS.cors_origins),   # explicit allow-list from CORS_ORIGINS; "*" is ignored
@@ -2649,6 +2700,27 @@ def test_check_selection_endpoint_and_cors() -> None:
         blocked = client.options("/api/v1/design-brief", headers={"Origin": "https://evil.example",
                                                                   "Access-Control-Request-Method": "POST"})
         assert "access-control-allow-origin" not in blocked.headers
+
+
+def test_rate_limit_and_security_headers() -> None:
+    from fastapi.testclient import TestClient
+    limiter = RateLimiter(per_minute=2)
+    assert limiter.allow("a", 0) and limiter.allow("a", 1) and not limiter.allow("a", 2)
+    assert limiter.allow("b", 2) and limiter.allow("a", 61)        # per client, and the window slides
+    assert RateLimiter(per_minute=0).allow("a", 0)                 # 0 disables the limit
+    saved = RATE_LIMITER.per_minute
+    RATE_LIMITER.per_minute, RATE_LIMITER.hits = 1, {}
+    try:
+        with TestClient(app) as client:
+            body = {"request": "No navy.", "items": ["Navy"]}
+            first = client.post("/api/v1/check-selection", json=body)
+            assert first.status_code == 200 and first.headers["x-content-type-options"] == "nosniff"
+            limited = client.post("/api/v1/check-selection", json=body, headers={"Origin": "http://localhost:5173"})
+            assert limited.status_code == 429 and limited.json()["error"] == "rate_limited"
+            assert limited.headers.get("access-control-allow-origin") == "http://localhost:5173"
+            assert client.get("/health").status_code == 200           # GETs are never limited
+    finally:
+        RATE_LIMITER.per_minute, RATE_LIMITER.hits = saved, {}
 
 
 def test_phase1_cases_still_pass() -> None:

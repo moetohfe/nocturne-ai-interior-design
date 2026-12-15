@@ -34,10 +34,29 @@ After changing frontend code, run `npm run build` to refresh `frontend/dist` for
 ### Tests
 
 ```bash
-pytest main.py -v                                   # 30 backend tests
+pytest main.py -v                                   # 31 backend tests
 python main.py evaluate                             # 126 scenarios
 python main.py evaluate --cases heldout_cases.json  # 25 held-out scenarios
 ```
+
+## Public deployment
+
+The live site is split across two free hosts:
+
+| Part | Host | Config |
+|---|---|---|
+| 3D frontend (static Vite build) | Vercel, project root `frontend/` | `frontend/vercel.json` |
+| Design-brief API (`main.py`) | Render web service | `render.yaml` (Blueprint) |
+
+**Backend on Render.** New → Blueprint → pick this repository. Render reads `render.yaml`, installs `requirements.txt`, and runs `uvicorn main:app --proxy-headers`. It checks `/health`. Set these environment variables in the Render dashboard, never in the repository:
+
+- `CORS_ORIGINS`: the Vercel URL, for example `https://your-project.vercel.app`. This must be an exact origin; `*` is ignored.
+- `RATE_LIMIT_PER_MINUTE`: POSTs per visitor IP per minute (default 120).
+- Optional: `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`. These stay on the server. The public site runs rule-based by default, and the full Phase 2 engine and restriction checks need no key.
+
+**Frontend on Vercel.** Import the repository and set **Root Directory** to `frontend`. Add `VITE_API_BASE=https://<your-render-service>.onrender.com` as an environment variable, then deploy. `VITE_*` values are compiled into public JavaScript, so only the public API URL goes there, never a key.
+
+On the free plan, Render puts the API to sleep after about 15 minutes idle. The site pings `/health` on load so the API wakes while the intro plays, and API calls allow up to 75 seconds for that first wake-up.
 
 ## The experience
 
@@ -122,6 +141,7 @@ The frontend has no API keys. The optional LLM key is read only by the backend, 
 - The house is a fixed set of rooms and catalog. Adding a room means adding its entries in `frontend/src/data/rooms.ts` and a scene component.
 - The furniture models are the openly licensed ones available. Commercial or bespoke GLB models can be added in `frontend/src/three/models.tsx`.
 - **Apply palette** maps brief colors onto pieces by simple role rules (wall, fabric, rug, linen, wood). It's always validated, but it doesn't make taste judgments beyond those rules.
+- On the free Render plan, the first AI request after an idle period can take up to a minute while the API wakes up.
 - Adding `?debug` to the URL exposes a small test hook (`window.__nocturne`) used by the automated browser tests.
 
 ## Project layout

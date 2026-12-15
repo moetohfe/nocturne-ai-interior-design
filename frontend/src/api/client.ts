@@ -67,8 +67,19 @@ export class ApiError extends Error {
 
 /** Same origin by default (FastAPI serves the built site; Vite proxies in development). */
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/$/, '') ?? ''
+/** A separately hosted backend (free tiers sleep when idle) gets longer timeouts and visitor-facing wording. */
+const HOSTED = API_BASE !== ''
+const UNREACHABLE = HOSTED
+  ? 'The design engine is waking up or unavailable. Please try again in a moment.'
+  : 'The design engine is not reachable. Start the backend with "python main.py" and try again.'
 
-async function post<T>(path: string, body: unknown, timeoutMs = 20000): Promise<T> {
+/** Ping /health once so a sleeping backend starts up while the visitor watches the intro. */
+export function wakeBackend(): void {
+  if (!HOSTED) return
+  fetch(`${API_BASE}/health`, { method: 'GET', cache: 'no-store' }).catch(() => undefined)
+}
+
+async function post<T>(path: string, body: unknown, timeoutMs = HOSTED ? 75000 : 20000): Promise<T> {
   const controller = new AbortController()
   const timer = window.setTimeout(() => controller.abort(), timeoutMs)
   let response: Response
@@ -81,15 +92,16 @@ async function post<T>(path: string, body: unknown, timeoutMs = 20000): Promise<
     })
   } catch (error) {
     const aborted = error instanceof DOMException && error.name === 'AbortError'
-    throw new ApiError(aborted
-      ? 'The design engine took too long to answer. Please try again.'
-      : 'The design engine is not reachable. Start the backend with "python main.py" and try again.', null)
+    throw new ApiError(aborted ? 'The design engine took too long to answer. Please try again.' : UNREACHABLE, null)
   } finally {
     window.clearTimeout(timer)
   }
   if (!response.ok) {
     if ([502, 503, 504].includes(response.status)) {
-      throw new ApiError('The design engine is not reachable. Start the backend with "python main.py" and try again.', response.status)
+      throw new ApiError(UNREACHABLE, response.status)
+    }
+    if (response.status === 429) {
+      throw new ApiError('Too many requests right now. Please wait a minute and try again.', 429)
     }
     let detail = `The design engine returned an error (${response.status}).`
     try {
@@ -109,4 +121,4 @@ export const generateBrief = (request: string) =>
   post<DesignBriefResponse>('/api/v1/design-brief', { request })
 
 export const checkSelection = (request: string, items: string[]) =>
-  post<SelectionCheckResponse>('/api/v1/check-selection', { request, items }, 10000)
+  post<SelectionCheckResponse>('/api/v1/check-selection', { request, items }, HOSTED ? 45000 : 10000)
