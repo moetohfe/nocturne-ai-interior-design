@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { RoomShell } from '../Architecture'
 import { Interactive } from '../Interactive'
 import { useFabric, useLinen, useWood } from '../materials'
-import { Plant } from '../models'
+import { Plant, TuftedChair } from '../models'
 import { Artwork, Bed, Bedding, Bench, Nightstand, Rug } from '../props'
 import { rugTexture } from '../textures'
 
@@ -33,6 +33,7 @@ export function Bedroom() {
         </Interactive>
         <Interactive id="bedroom.bench">
           <Bench fabric={bench} wood={nightstandWood} position={[0, 0, -1.8]} />
+          <TuftedChair objectId="bedroom.bench" position={[3.7, 0, -1.2]} rotation={[0, -0.75, 0]} scale={1.2} />
         </Interactive>
         <Artwork seed={3} size={[1.5, 0.85]} position={[0, 2.3, -4.48]} />
         <Plant position={[4.8, 0, -3.8]} scale={1.8} />

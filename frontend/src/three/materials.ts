@@ -3,7 +3,8 @@ import * as THREE from 'three'
 import { option } from '../data/catalog'
 import { useStore } from '../state/store'
 import {
-  concreteTexture, fabricBump, marbleTexture, plankTexture, plasterTexture, rugTexture, travertineTexture, woodTexture,
+  boucleNormal, concreteTexture, leatherNormal, marbleTexture, pileNormal, plankNormal, plankTexture, plasterNormal, plasterTexture,
+  rugTexture, travertineTexture, weaveNormal, woodNormal, woodTexture,
 } from './textures'
 
 /** The current choice for one slot of one object. */
@@ -26,13 +27,13 @@ export function fabricMaterial(colorId: string, finishId: string): THREE.MeshPhy
     sheenRoughness: finishId === 'velvet' ? 0.35 : 0.7,
     sheenColor: color.clone().lerp(new THREE.Color('#ffffff'), 0.35),
   })
-  if (finishId === 'boucle' || finishId === 'linen') {
-    material.bumpMap = fabricBump()
-    material.bumpScale = finishId === 'boucle' ? 2.2 : 0.6
-  }
+  // Every finish gets a real normal map: weave for linen and velvet, loops for bouclé, grain for leather.
+  // Velvet reads as smooth pile with sheen, so it gets no weave texture.
+  material.normalMap = finishId === 'boucle' ? boucleNormal() : finishId === 'leather' ? leatherNormal() : finishId === 'linen' ? weaveNormal() : null
+  material.normalScale.setScalar(finishId === 'boucle' ? 1 : finishId === 'velvet' ? 0.25 : finishId === 'leather' ? 0.35 : 0.6)
   if (finishId === 'leather') {
-    material.clearcoat = 0.25
-    material.clearcoatRoughness = 0.5
+    material.clearcoat = 0.3
+    material.clearcoatRoughness = 0.45
   }
   return material
 }
@@ -50,7 +51,8 @@ export function useLinen(objectId: string) {
 
 export function woodMaterial(optionId: string): THREE.MeshStandardMaterial {
   const o = option(optionId)
-  return new THREE.MeshStandardMaterial({ color: o.hex, map: woodTexture(), roughness: o.roughness ?? 0.55 })
+  return new THREE.MeshPhysicalMaterial({ color: o.hex, map: woodTexture(), normalMap: woodNormal(), normalScale: new THREE.Vector2(0.5, 0.5),
+    roughness: o.roughness ?? 0.55, clearcoat: 0.18, clearcoatRoughness: 0.35 })
 }
 
 export function useWood(objectId: string, slot = 'material') {
@@ -83,7 +85,7 @@ export function useWall(objectId: string) {
   const id = useChoice(objectId, 'color')
   return useDisposable(useMemo(() => {
     const map = plasterTexture()
-    return new THREE.MeshStandardMaterial({ color: option(id).hex, map, bumpMap: map, bumpScale: 0.8, roughness: 0.92 })
+    return new THREE.MeshStandardMaterial({ color: option(id).hex, map, normalMap: plasterNormal(), normalScale: new THREE.Vector2(0.45, 0.45), roughness: 0.9 })
   }, [id]))
 }
 
@@ -95,13 +97,16 @@ export function useFloor(objectId: string) {
     const map = base.clone()
     map.repeat.set(id.includes('travertine') ? 5 : 3, id.includes('travertine') ? 4 : 3)
     map.needsUpdate = true
-    return new THREE.MeshStandardMaterial({ color: o.hex, map, roughness: o.roughness ?? 0.6 })
+    const planks = id.includes('oak') || id.includes('walnut')
+    return new THREE.MeshPhysicalMaterial({ color: o.hex, map, roughness: o.roughness ?? 0.6,
+      normalMap: planks ? plankNormal() : null, normalScale: new THREE.Vector2(0.6, 0.6),
+      clearcoat: planks ? 0.35 : 0.1, clearcoatRoughness: 0.3 })
   }, [id]))
 }
 
 export function useRug(objectId: string) {
   const id = useChoice(objectId, 'color')
-  return useDisposable(useMemo(() => new THREE.MeshStandardMaterial({ color: option(id).hex, map: rugTexture(), roughness: 1 }), [id]))
+  return useDisposable(useMemo(() => new THREE.MeshStandardMaterial({ color: option(id).hex, map: rugTexture(), normalMap: pileNormal(), roughness: 1 }), [id]))
 }
 
 /** Approximate color of a black-body light source (Tanner Helland's fit), for the warmth slider. */

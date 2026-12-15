@@ -14,6 +14,7 @@ export const MODEL_URLS = {
   leatherSofa: '/models/SheenWoodLeatherSofa.glb',
   plant: '/models/DiffuseTransmissionPlant.glb',
   vase: '/models/GlassVaseFlowers.glb',
+  damask: '/models/DamaskChair.glb',
 } as const
 
 type GroupProps = ThreeElements['group']
@@ -59,6 +60,16 @@ export function LeatherSofa({ objectId, ...props }: GroupProps & { objectId: str
   return <primitive object={instance} {...props} />
 }
 
+export function TuftedChair({ objectId, ...props }: GroupProps & { objectId: string }) {
+  const fabric = useFabric(objectId)
+  const instance = useInstance(MODEL_URLS.damask, (mesh) => {
+    const name = materialName(mesh)
+    if (name.startsWith('label')) mesh.visible = false
+    return name.startsWith('fabric') ? fabric : null
+  })
+  return <primitive object={instance} {...props} />
+}
+
 export function Plant(props: GroupProps) {
   const instance = useInstance(MODEL_URLS.plant, () => null)
   return <primitive object={instance} {...props} />
@@ -77,4 +88,5 @@ export function preloadHouseModels() {
   useGLTF.preload(MODEL_URLS.leatherSofa)
   useGLTF.preload(MODEL_URLS.plant)
   useGLTF.preload(MODEL_URLS.vase)
+  useGLTF.preload(MODEL_URLS.damask)
 }

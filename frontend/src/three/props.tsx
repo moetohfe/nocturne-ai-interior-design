@@ -134,14 +134,30 @@ export function LiveEdgeTable({ wood, ...props }: GroupProps & { wood: THREE.Mat
 }
 
 export function CoffeeTable({ top, ...props }: GroupProps & { top: THREE.Material }) {
+  const slab = useMemo(() => {
+    const profile = [[0, 0], [0.56, 0], [0.585, 0.01], [0.592, 0.03], [0.585, 0.05], [0.56, 0.058], [0, 0.058]].map(([x, y]) => new THREE.Vector2(x, y))
+    return new THREE.LatheGeometry(profile, 96)
+  }, [])
+  const fluted = useMemo(() => {
+    const geometry = new THREE.CylinderGeometry(0.27, 0.31, 0.33, 120, 1, false)
+    const p = geometry.attributes.position
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), z = p.getZ(i)
+      const a = Math.atan2(z, x)
+      const r = Math.hypot(x, z)
+      if (r > 0.05) {
+        const k = 1 - Math.abs(Math.sin(a * 16)) * 0.035
+        p.setX(i, x * k)
+        p.setZ(i, z * k)
+      }
+    }
+    geometry.computeVertexNormals()
+    return geometry
+  }, [])
   return (
     <group {...props}>
-      <mesh material={top} position={[0, 0.36, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.58, 0.58, 0.05, 64]} />
-      </mesh>
-      <mesh material={black} position={[0, 0.17, 0]} castShadow>
-        <cylinderGeometry args={[0.26, 0.32, 0.34, 48]} />
-      </mesh>
+      <mesh geometry={slab} material={top} position={[0, 0.335, 0]} castShadow receiveShadow />
+      <mesh geometry={fluted} material={black} position={[0, 0.17, 0]} castShadow receiveShadow />
     </group>
   )
 }
@@ -158,13 +174,28 @@ export function DiningTable({ wood, ...props }: GroupProps & { wood: THREE.Mater
 }
 
 export function DiningChair({ fabric, wood, ...props }: GroupProps & { fabric: THREE.Material; wood: THREE.Material }) {
+  const back = useMemo(() => {
+    const shape = new THREE.Shape()
+    const r1 = 0.36, r2 = 0.405, span = 0.78
+    shape.absarc(0, 0, r2, Math.PI / 2 - span / 2, Math.PI / 2 + span / 2, false)
+    shape.absarc(0, 0, r1, Math.PI / 2 + span / 2, Math.PI / 2 - span / 2, true)
+    const geometry = new THREE.ExtrudeGeometry(shape, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.018, bevelSegments: 4, curveSegments: 32 })
+    geometry.rotateX(-Math.PI / 2)
+    geometry.translate(0, 0, 0.2)
+    return geometry
+  }, [])
   return (
     <group {...props}>
-      <RoundedBox args={[0.46, 0.07, 0.46]} radius={0.03} smoothness={4} material={fabric} position={[0, 0.47, 0]} castShadow />
-      <RoundedBox args={[0.46, 0.4, 0.06]} radius={0.03} smoothness={4} material={fabric} position={[0, 0.76, -0.22]} rotation={[-0.12, 0, 0]} castShadow />
-      {[[-0.19, -0.19], [0.19, -0.19], [-0.19, 0.19], [0.19, 0.19]].map(([x, z]) => (
-        <mesh key={`${x}${z}`} material={wood} position={[x, 0.22, z]} castShadow>
-          <cylinderGeometry args={[0.018, 0.013, 0.44, 10]} />
+      <RoundedBox args={[0.47, 0.075, 0.45]} radius={0.035} smoothness={5} material={fabric} position={[0, 0.48, 0.01]} castShadow />
+      <mesh geometry={back} material={fabric} position={[0, 0.62, -0.42]} castShadow />
+      {[[-0.19, -0.18], [0.19, -0.18], [-0.19, 0.19], [0.19, 0.19]].map(([x, z]) => (
+        <mesh key={`${x}${z}`} material={wood} position={[x, 0.22, z]} rotation={[z < 0 ? 0.06 : -0.04, 0, x < 0 ? -0.03 : 0.03]} castShadow>
+          <cylinderGeometry args={[0.019, 0.012, 0.45, 12]} />
+        </mesh>
+      ))}
+      {[-0.18, 0.19].map((z) => (
+        <mesh key={z} material={wood} position={[0, 0.12, z]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.008, 0.008, 0.38, 8]} />
         </mesh>
       ))}
     </group>
@@ -220,26 +251,96 @@ export function Rug({ material, size, ...props }: GroupProps & { material: THREE
 }
 
 // ------------------------------------------------------------------ bedroom
+/** Duvet that drapes over the mattress edges with soft folds (a displaced, subdivided sheet). */
+function useDrape(width: number, length: number, drop: number, seed: number) {
+  return useMemo(() => {
+    const geometry = new THREE.PlaneGeometry(width + drop * 2, length + drop, 96, 64)
+    geometry.rotateX(-Math.PI / 2)
+    const p = geometry.attributes.position
+    const halfW = width / 2
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), z = p.getZ(i)
+      const over = Math.max(0, Math.abs(x) - halfW)               // past the side edge
+      const overFoot = Math.max(0, z - (length / 2 - drop / 2))  // past the foot edge
+      const hang = Math.min(drop, over + overFoot)
+      const wrinkle = Math.sin(x * 9 + seed) * Math.sin(z * 4.3 + seed * 2) * 0.012 + Math.sin(z * 11 + x * 3) * 0.005
+      const fold = hang > 0 ? Math.sin(z * 14 + seed) * 0.02 * (hang / drop) : 0
+      const y = hang > 0 ? -hang * 0.95 : wrinkle + Math.cos((x / halfW) * Math.PI * 0.5) * 0.025
+      p.setXYZ(i, Math.sign(x) * (Math.min(Math.abs(x), halfW) + over * 0.12 + fold), y, Math.min(z, length / 2 - drop / 2) + overFoot * 0.12)
+    }
+    geometry.computeVertexNormals()
+    return geometry
+  }, [width, length, drop, seed])
+}
+
+/** A real pillow shape: squared-off, plump middle, pinched seams. */
+function usePillow(w: number, h: number, d: number) {
+  return useMemo(() => {
+    const geometry = new THREE.SphereGeometry(1, 40, 24)
+    const p = geometry.attributes.position
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i)
+      const sx = Math.sign(x) * Math.pow(Math.abs(x), 0.45)
+      const sz = Math.sign(z) * Math.pow(Math.abs(z), 0.45)
+      const edge = Math.max(Math.abs(sx), Math.abs(sz))
+      p.setXYZ(i, sx * w / 2, y * (h / 2) * (1 - Math.pow(edge, 6) * 0.85), sz * d / 2)
+    }
+    geometry.computeVertexNormals()
+    return geometry
+  }, [w, h, d])
+}
+
 export function Bed({ wood, headboard, ...props }: GroupProps & { wood: THREE.Material; headboard: THREE.Material }) {
-  const mattress = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#efe9de', roughness: 0.95, sheen: 0.3 }), [])
+  const mattress = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#f1ece2', roughness: 0.95, sheen: 0.4, sheenColor: '#ffffff' }), [])
+  const channels = 9
   return (
     <group {...props}>
-      <RoundedBox args={[1.95, 0.26, 2.15]} radius={0.03} material={wood} position={[0, 0.17, 0]} castShadow receiveShadow />
-      <RoundedBox args={[1.8, 0.24, 2.0]} radius={0.08} smoothness={4} material={mattress} position={[0, 0.42, 0.02]} castShadow />
-      <RoundedBox args={[2.2, 1.15, 0.14]} radius={0.06} smoothness={5} material={headboard} position={[0, 0.85, -1.12]} castShadow />
+      {/* Plinth frame with a shadow gap */}
+      <RoundedBox args={[1.98, 0.22, 2.18]} radius={0.025} material={wood} position={[0, 0.2, 0]} castShadow receiveShadow />
+      <mesh position={[0, 0.05, 0]}>
+        <boxGeometry args={[1.86, 0.1, 2.06]} />
+        <meshStandardMaterial color="#0d0907" />
+      </mesh>
+      {/* Mattress with a piped edge */}
+      <RoundedBox args={[1.82, 0.26, 2.02]} radius={0.09} smoothness={5} material={mattress} position={[0, 0.43, 0.02]} castShadow receiveShadow />
+      <mesh position={[0, 0.51, 0.02]}>
+        <boxGeometry args={[1.835, 0.012, 2.035]} />
+        <meshStandardMaterial color="#d8cfbf" roughness={0.9} />
+      </mesh>
+      {/* Channel-tufted headboard */}
+      <group position={[0, 0.98, -1.13]}>
+        <RoundedBox args={[2.26, 1.34, 0.08]} radius={0.03} material={wood} position={[0, 0, -0.06]} castShadow />
+        {Array.from({ length: channels }, (_, i) => (
+          <RoundedBox key={i} args={[2.16 / channels - 0.008, 1.24, 0.13]} radius={0.06} smoothness={6} material={headboard}
+            position={[-1.08 + (2.16 / channels) * (i + 0.5), 0, 0.02]} castShadow />
+        ))}
+      </group>
     </group>
   )
 }
 
-/** Duvet, throw and pillows; same origin as <Bed>. */
+/** Layered bedding: draped duvet, folded-back sheet, throw blanket, euro shams, sleeping pillows, accent cushion. */
 export function Bedding({ material, ...props }: GroupProps & { material: THREE.Material }) {
+  const duvet = useDrape(1.86, 1.62, 0.3, 1.3)
+  const throwBlanket = useDrape(1.92, 0.5, 0.34, 4.1)
+  const euro = usePillow(0.66, 0.2, 0.62)
+  const sleeping = usePillow(0.7, 0.17, 0.46)
+  const accent = usePillow(0.5, 0.14, 0.3)
+  const sheet = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#f4efe6', roughness: 0.95, sheen: 0.5, sheenColor: '#ffffff' }), [])
+  const throwMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#8b6a4c', roughness: 1, sheen: 0.6, sheenColor: '#d9b48c' }), [])
+  const accentMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#b0583a', roughness: 0.85, sheen: 0.8, sheenColor: '#f0a27c' }), [])
   return (
     <group {...props}>
-      <RoundedBox args={[1.86, 0.09, 1.45]} radius={0.04} smoothness={4} material={material} position={[0, 0.56, 0.33]} castShadow />
-      <RoundedBox args={[1.88, 0.05, 0.35]} radius={0.02} smoothness={4} material={material} position={[0, 0.6, 0.85]} rotation={[0.05, 0, 0]} />
-      {[-0.45, 0.45].map((x) => (
-        <RoundedBox key={x} args={[0.72, 0.16, 0.4]} radius={0.07} smoothness={5} material={material} position={[x, 0.62, -0.72]} rotation={[-0.35, 0, 0]} castShadow />
+      <mesh geometry={duvet} material={material} position={[0, 0.575, 0.33]} castShadow receiveShadow />
+      <RoundedBox args={[1.84, 0.035, 0.32]} radius={0.015} smoothness={3} material={sheet} position={[0, 0.6, -0.42]} castShadow />
+      <mesh geometry={throwBlanket} material={throwMat} position={[0, 0.605, 0.72]} castShadow />
+      {[-0.46, 0.46].map((x) => (
+        <mesh key={`e${x}`} geometry={euro} material={material} position={[x, 0.86, -0.84]} rotation={[-1.2, 0, 0]} castShadow />
       ))}
+      {[-0.44, 0.44].map((x) => (
+        <mesh key={`s${x}`} geometry={sleeping} material={sheet} position={[x, 0.73, -0.64]} rotation={[-0.75, 0, 0]} castShadow />
+      ))}
+      <mesh geometry={accent} material={accentMat} position={[0, 0.7, -0.46]} rotation={[-0.55, 0, 0]} castShadow />
     </group>
   )
 }

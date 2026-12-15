@@ -88,7 +88,7 @@ export function WindowFrame({ opening, ...props }: GroupProps & { opening: Openi
   )
 }
 
-const ceilingMaterial = new THREE.MeshStandardMaterial({ color: '#2b241e', roughness: 0.95 })
+const ceilingMaterial = new THREE.MeshStandardMaterial({ color: '#2b241e', roughness: 0.95, side: THREE.DoubleSide })
 const doorOpening: Opening = { center: -2.7, width: 2.6, bottom: 0, top: 2.75 }
 
 /**
@@ -122,7 +122,7 @@ export function RoomShell({ id, center, backWindow, eastWindow }: {
           <boxGeometry args={[doorOpening.width + 0.1, 0.08, THICKNESS + 0.04]} />
         </mesh>
       </group>
-      <mesh position={[0, ROOM_HEIGHT, 0]} rotation={[Math.PI / 2, 0, 0]} material={ceilingMaterial}>
+      <mesh position={[0, ROOM_HEIGHT, 0]} rotation={[Math.PI / 2, 0, 0]} material={ceilingMaterial} castShadow>
         <planeGeometry args={[ROOM_WIDTH + 0.4, ROOM_DEPTH]} />
       </mesh>
       <CoveLight width={ROOM_WIDTH - 0.6} position={[0, ROOM_HEIGHT - 0.06, -halfD + 0.12]} />

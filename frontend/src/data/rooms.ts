@@ -137,7 +137,7 @@ export const OBJECTS: DesignObject[] = [
     defaults: { color: 'ivory' }, hotspot: [0.55, 0.75, -2.9] },
   { id: 'bedroom.nightstands', room: 'bedroom', name: 'Nightstands', slots: [{ key: 'material', label: 'Wood', options: WOODS, noun: 'nightstands' }],
     defaults: { material: 'oak' }, hotspot: [-1.45, 0.7, -3.95] },
-  { id: 'bedroom.bench', room: 'bedroom', name: 'Bench', slots: fabric('bench'),
+  { id: 'bedroom.bench', room: 'bedroom', name: 'Bench and armchair', slots: fabric('bench'),
     defaults: { color: 'rust', finish: 'velvet' }, hotspot: [0, 0.62, -1.8] },
 ]
 

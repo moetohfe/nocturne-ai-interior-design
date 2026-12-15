@@ -3,12 +3,12 @@ import { Canvas, useThree } from '@react-three/fiber'
 import { Bloom, EffectComposer, Outline, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import { Suspense, useEffect, useMemo } from 'react'
-import type { Mesh, Object3D } from 'three'
+import { PCFShadowMap, type Mesh, type Object3D } from 'three'
 import { ROOMS, objectById } from '../data/rooms'
 import { interactiveRegistry } from './Interactive'
 import { useStore } from '../state/store'
 import { CameraRig, INTRO_START } from './CameraRig'
-import { LightRig, StudioEnvironment } from './Lighting'
+import { LightRig, StudioEnvironment, Sun } from './Lighting'
 import { preloadHouseModels } from './models'
 import { Atrium } from './rooms/Atrium'
 import { Bedroom } from './rooms/Bedroom'
@@ -96,6 +96,7 @@ export default function Experience() {
     <ProgressBridge />
     <Canvas
       style={{ position: 'fixed', inset: 0, overflow: 'clip' }}
+      shadows={{ type: PCFShadowMap }}
       dpr={quality === 'high' ? [1, 1.75] : [0.75, 1]}
       gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
       camera={{ fov: 40, near: 0.05, far: 120, position: INTRO_START.camera }}
@@ -108,6 +109,7 @@ export default function Experience() {
       <Suspense fallback={null}>
         <StudioEnvironment />
         <LightRig />
+        <Sun />
         <Atrium />
         <HouseRooms />
         <Effects />

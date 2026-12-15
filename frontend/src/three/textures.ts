@@ -131,3 +131,81 @@ export const fabricBump = () =>
     const u = x / s, v = y / s
     return fbm(u * 48, v * 48, 3)
   }, [6, 6], false)
+
+// ------------------------------------------------------------------ normal maps
+/** Builds a tangent-space normal map from a height function (finite differences). */
+function paintNormal(key: string, size: number, height: (x: number, y: number, s: number) => number, repeat: [number, number], strength: number): THREE.Texture {
+  const cached = cache.get(key)
+  if (cached) return cached
+  const h = new Float32Array(size * size)
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) h[y * size + x] = height(x, y, size)
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = size
+  const ctx = canvas.getContext('2d')!
+  const image = ctx.createImageData(size, size)
+  const at = (x: number, y: number) => h[((y + size) % size) * size + ((x + size) % size)]
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const dx = (at(x + 1, y) - at(x - 1, y)) * strength
+      const dy = (at(x, y + 1) - at(x, y - 1)) * strength
+      const len = Math.hypot(dx, dy, 1)
+      const i = (y * size + x) * 4
+      image.data[i] = ((-dx / len) * 0.5 + 0.5) * 255
+      image.data[i + 1] = ((dy / len) * 0.5 + 0.5) * 255
+      image.data[i + 2] = ((1 / len) * 0.5 + 0.5) * 255
+      image.data[i + 3] = 255
+    }
+  }
+  ctx.putImageData(image, 0, 0)
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping
+  texture.repeat.set(...repeat)
+  texture.anisotropy = 8
+  cache.set(key, texture)
+  return texture
+}
+
+/** Plank floor grooves and grain, matching plankTexture(). */
+export const plankNormal = () => paintNormal('planks-n', 1024, (x, y, s) => {
+  const boards = 6, v = y / s, u = x / s
+  const row = Math.floor(v * boards)
+  const along = (u + hash(row, 3) * 0.7) % 1
+  const seam = Math.abs((v * boards) % 1 - 0.5) > 0.49 || Math.abs(((along * 2.2) % 1) - 0.5) > 0.495 ? -1 : 0
+  return seam + Math.sin((v * boards * 9 + fbm(u * 4, v * 20) * 4) * Math.PI) * 0.08 + fbm(u * 80, v * 8, 2) * 0.15
+}, [3, 3], 2.2)
+
+/** Furniture wood grain. */
+export const woodNormal = () => paintNormal('wood-n', 512, (x, y, s) => {
+  const u = x / s, v = y / s
+  return Math.sin((u * 26 + fbm(u * 3, v * 0.6) * 5) * Math.PI) * 0.2 + fbm(u * 90, v * 6, 2) * 0.3
+}, [1, 1], 1.6)
+
+/** Hand-troweled plaster. */
+export const plasterNormal = () => paintNormal('plaster-n', 512, (x, y, s) => {
+  const u = x / s, v = y / s
+  return fbm(u * 6, v * 6) * 0.6 + fbm(u * 30, v * 30, 3) * 0.25
+}, [2, 1], 3.5)
+
+/** Plain-weave fabric (linen, velvet base). */
+export const weaveNormal = () => paintNormal('weave-n', 256, (x, y) => {
+  const warp = Math.sin(x * 1.6) * 0.5 + 0.5, weft = Math.sin(y * 1.6) * 0.5 + 0.5
+  return (((x >> 2) + (y >> 2)) % 2 ? warp : weft) * 0.6 + hash(x, y) * 0.15
+}, [8, 8], 2.4)
+
+/** Bouclé: dense irregular loops. */
+export const boucleNormal = () => paintNormal('boucle-n', 256, (x, y, s) => {
+  const u = x / s, v = y / s
+  return Math.pow(fbm(u * 38, v * 38, 3), 1.4) + noise(u * 90, v * 90) * 0.35
+}, [5, 5], 5.5)
+
+/** Leather grain. */
+export const leatherNormal = () => paintNormal('leather-n', 256, (x, y, s) => {
+  const u = x / s, v = y / s
+  return Math.abs(noise(u * 40, v * 40) - 0.5) * 0.8 + fbm(u * 12, v * 12) * 0.2
+}, [4, 4], 2.2)
+
+/** Rug pile. */
+export const pileNormal = () => paintNormal('pile-n', 256, (x, y, s) => {
+  const u = x / s, v = y / s
+  return hash(x, y) * 0.5 + fbm(u * 24, v * 24, 2) * 0.5
+}, [10, 10], 1.8)

@@ -76,6 +76,64 @@ export function LightRig() {
   )
 }
 
+const SUN: Record<LightPreset, { color: string; intensity: number }> = {
+  day: { color: '#fff1dc', intensity: 3.4 },
+  dusk: { color: '#ff9b55', intensity: 2.8 },
+  night: { color: '#6f80b8', intensity: 0.35 },
+}
+/** Where the sun sits for each room (relative to its center): outside the window, low and raking. */
+const SUN_OFFSETS: Array<{ from: [number, number, number]; to: [number, number, number] }> = [
+  { from: [1.5, 5.5, -15], to: [0, 0, 1] },        // atrium: behind the colonnade
+  { from: [4.5, 4.3, -11], to: [1.2, 0, -0.5] },   // living: through the back window
+  { from: [2.5, 4.3, -11], to: [0, 0, -0.8] },     // dining: through the back window
+  { from: [12, 4.2, -2.6], to: [1.5, 0, -1.6] },   // bedroom: through the east window
+]
+
+/**
+ * One shadow-casting sun that follows the visitor from room to room, so sunlight falls through
+ * the actual window openings (walls and ceilings cast shadows) with soft PCF edges.
+ */
+export function Sun() {
+  const light = useRef<THREE.DirectionalLight>(null)
+  const quality = useStore((s) => s.quality)
+  const goal = new THREE.Vector3()
+  const aim = new THREE.Vector3()
+  useFrame((_, delta) => {
+    const l = light.current
+    if (!l) return
+    const { roomIndex, lighting } = useStore.getState()
+    const room = ROOMS[roomIndex]
+    const o = SUN_OFFSETS[roomIndex]
+    goal.set(room.center + o.from[0], o.from[1], o.from[2])
+    aim.set(room.center + o.to[0], o.to[1], o.to[2])
+    l.position.lerp(goal, 1 - Math.exp(-2.5 * delta))
+    l.target.position.lerp(aim, 1 - Math.exp(-2.5 * delta))
+    l.target.updateMatrixWorld()
+    const sun = SUN[lighting.preset]
+    l.color.lerp(new THREE.Color(sun.color), 1 - Math.exp(-3 * delta))
+    l.intensity = THREE.MathUtils.damp(l.intensity, sun.intensity, 3, delta)
+  })
+  const size = quality === 'high' ? 2048 : 1024
+  return (
+    <directionalLight
+      ref={light}
+      castShadow
+      intensity={0}
+      position={[1.5, 5.5, -15]}
+      shadow-mapSize={[size, size]}
+      shadow-bias={-0.0008}
+      shadow-normalBias={0.06}
+      shadow-radius={5}
+      shadow-camera-left={-10}
+      shadow-camera-right={10}
+      shadow-camera-top={10}
+      shadow-camera-bottom={-10}
+      shadow-camera-near={1}
+      shadow-camera-far={34}
+    />
+  )
+}
+
 /** Image-based lighting built from light panels, so no HDR file has to be downloaded. */
 export function StudioEnvironment() {
   const preset = useStore((s) => s.lighting.preset)

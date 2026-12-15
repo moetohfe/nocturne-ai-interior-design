@@ -16,3 +16,9 @@ CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ · CC0 1.0: https://crea
 
 Everything else in the scene (architecture, tables, chairs, lamps, bed, textures) is modeled
 procedurally in code in `frontend/src/three/`.
+
+## DamaskChair.glb
+- Source: Khronos glTF-Sample-Assets, "ChairDamaskPurplegold" (optimised here with meshopt + WebP)
+- Author: Eric Chadwick, © 2021 Wayfair, LLC
+- License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Used as the tufted armchair in the bedroom; the fabric is recoloured at runtime.
