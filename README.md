@@ -105,7 +105,7 @@ The frontend has no API keys. The optional LLM key is read only by the backend, 
 
 ## What was tested (actual runs)
 
-- **Backend:** `pytest main.py` passes 30 tests. That's the 27 Phase 2 tests plus check-selection, CORS allow/deny, and the list-negation regression. The evaluation still passes 126/126, and the held-out set 24/25.
+- **Backend:** `pytest main.py` passes 31 tests: the 27 Phase 2 tests plus check-selection, CORS allow/deny, the list-negation regression, and the rate limit and security headers. The evaluation still passes 126/126, and the held-out set 24/25.
 - **Frontend:** `tsc` type checking is clean, and the production build succeeds.
 - **Full user journey in a real browser** (headless Chrome, scripted with Playwright against the live backend), at 1440×900, 1024×768 and 390×844:
   - loading, then the opening, then entering the house
