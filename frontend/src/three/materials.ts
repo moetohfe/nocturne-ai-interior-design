@@ -99,8 +99,8 @@ export function useFloor(objectId: string) {
     map.needsUpdate = true
     const planks = id.includes('oak') || id.includes('walnut')
     return new THREE.MeshPhysicalMaterial({ color: o.hex, map, roughness: o.roughness ?? 0.6,
-      normalMap: planks ? plankNormal() : null, normalScale: new THREE.Vector2(0.6, 0.6),
-      clearcoat: planks ? 0.35 : 0.1, clearcoatRoughness: 0.3 })
+      normalMap: planks ? plankNormal() : null, normalScale: new THREE.Vector2(0.35, 0.35),
+      clearcoat: planks ? 0.25 : 0.1, clearcoatRoughness: 0.4 })
   }, [id]))
 }
 

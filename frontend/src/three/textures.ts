@@ -171,8 +171,9 @@ export const plankNormal = () => paintNormal('planks-n', 1024, (x, y, s) => {
   const row = Math.floor(v * boards)
   const along = (u + hash(row, 3) * 0.7) % 1
   const seam = Math.abs((v * boards) % 1 - 0.5) > 0.49 || Math.abs(((along * 2.2) % 1) - 0.5) > 0.495 ? -1 : 0
-  return seam + Math.sin((v * boards * 9 + fbm(u * 4, v * 20) * 4) * Math.PI) * 0.08 + fbm(u * 80, v * 8, 2) * 0.15
-}, [3, 3], 2.2)
+  // Irregular grain only: a periodic ripple here catches low light as visible bands across the floor.
+  return seam + fbm(u * 60, v * 10 + row * 7.3, 3) * 0.12
+}, [3, 3], 1.6)
 
 /** Furniture wood grain. */
 export const woodNormal = () => paintNormal('wood-n', 512, (x, y, s) => {
