@@ -901,7 +901,9 @@ def split_clauses(text: str) -> list[Clause]:
             cue = NEGATION_CUES.search(softened)
             start = cue.start() if cue else None
             words = chunk.split()
-            continues_list = re.match(r"(or|nor|and no)\b", chunk) or (len(words) <= 3 and not set(words) & LIST_ITEM_BLOCKERS)
+            # A lone list item ("wool") or an "or/nor" clause continues a negation; "oak and linen" does not.
+            continues_list = re.match(r"(or|nor|and no|and any(?:thing)?|and also)\b", chunk) or (
+                len(words) <= 2 and "and" not in words and not set(words) & LIST_ITEM_BLOCKERS)
             kinds = clause_categories(chunk)
             if start is None and negated_kinds and continues_list and (not kinds or kinds & negated_kinds):
                 start = 0
@@ -2619,6 +2621,15 @@ def test_evaluation_reports_real_rates() -> None:
 
 
 # ----------------------------------------------------------------------------- Phase 2 tests
+def test_negation_does_not_leak_into_a_positive_list() -> None:
+    brief = _brief("Small studio, no black, oak and linen.")
+    assert brief.colors_to_avoid.explicit == ["Black (all shades)"]
+    assert any("Oak" in c for c in brief.colors_to_use.explicit)
+    assert "Mauve (this shade only)" in _brief("I hate the color purple, lavender too, and anything mauve.").colors_to_avoid.explicit
+    still = _brief("I'm vegan so no leather, wool, or silk in the living room.")
+    assert {"No leather", "No wool", "No silk"} <= set(still.materials_and_finishes.prohibited_materials)
+
+
 def test_check_selection_uses_backend_restrictions() -> None:
     response = check_selection("Cozy living room, I hate gray, no leather.", ["Charcoal", "Cream", "Leather", "Linen", "Slate sofa"])
     verdicts = {r.item: r.allowed for r in response.results}

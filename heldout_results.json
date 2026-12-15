@@ -1,0 +1,377 @@
+{
+  "cases": 25,
+  "cases_passed": 24,
+  "case_pass_rate": 0.96,
+  "check_pass_rate": 0.991,
+  "metric_pass_rates": {
+    "preference_extraction": 1.0,
+    "negative_preference_preservation": 1.0,
+    "color_restriction_accuracy": 0.933,
+    "explicit_vs_inferred": 1.0,
+    "conflict_detection": 1.0,
+    "follow_up_questions": 1.0,
+    "furniture_and_materials": 1.0,
+    "json_validity": 1.0
+  },
+  "metric_counts": {
+    "preference_extraction": {
+      "passed": 5,
+      "applicable": 5
+    },
+    "negative_preference_preservation": {
+      "passed": 25,
+      "applicable": 25
+    },
+    "color_restriction_accuracy": {
+      "passed": 14,
+      "applicable": 15
+    },
+    "style_classification": {
+      "passed": 0,
+      "applicable": 0
+    },
+    "explicit_vs_inferred": {
+      "passed": 25,
+      "applicable": 25
+    },
+    "conflict_detection": {
+      "passed": 10,
+      "applicable": 10
+    },
+    "missing_information": {
+      "passed": 0,
+      "applicable": 0
+    },
+    "follow_up_questions": {
+      "passed": 4,
+      "applicable": 4
+    },
+    "furniture_and_materials": {
+      "passed": 6,
+      "applicable": 6
+    },
+    "json_validity": {
+      "passed": 25,
+      "applicable": 25
+    }
+  },
+  "results": [
+    {
+      "id": "H01",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H02",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H03",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H04",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H05",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H06",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H07",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H08",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H09",
+      "category": "held-out",
+      "passed": false,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": false,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {
+        "color_restriction_accuracy": "should block ['matte black'] wrongly blocks []"
+      }
+    },
+    {
+      "id": "H10",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H11",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H12",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H13",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H14",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H15",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H16",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H17",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H18",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H19",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H20",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H21",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H22",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H23",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H24",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "H25",
+      "category": "held-out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    }
+  ]
+}
