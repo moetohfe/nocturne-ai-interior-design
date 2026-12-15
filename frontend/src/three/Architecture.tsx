@@ -122,8 +122,12 @@ export function RoomShell({ id, center, backWindow, eastWindow }: {
           <boxGeometry args={[doorOpening.width + 0.1, 0.08, THICKNESS + 0.04]} />
         </mesh>
       </group>
-      <mesh position={[0, ROOM_HEIGHT, 0]} rotation={[Math.PI / 2, 0, 0]} material={ceilingMaterial} castShadow>
-        <planeGeometry args={[ROOM_WIDTH + 0.4, ROOM_DEPTH]} />
+      <mesh position={[0, ROOM_HEIGHT, 0]} rotation={[Math.PI / 2, 0, 0]} material={ceilingMaterial} />
+      {/* Shadow-only roof slab: a thick block that overlaps the wall tops, so low sunlight can't streak
+          through the seam between a paper-thin ceiling and the walls. It never draws, only blocks light. */}
+      <mesh position={[0, ROOM_HEIGHT + 0.2, 0]} castShadow>
+        <boxGeometry args={[ROOM_WIDTH + 1.2, 0.4, ROOM_DEPTH + 1.2]} />
+        <meshBasicMaterial colorWrite={false} depthWrite={false} />
       </mesh>
       <CoveLight width={ROOM_WIDTH - 0.6} position={[0, ROOM_HEIGHT - 0.06, -halfD + 0.12]} />
     </group>
