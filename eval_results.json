@@ -1,0 +1,1676 @@
+{
+  "cases": 126,
+  "cases_passed": 126,
+  "case_pass_rate": 1.0,
+  "check_pass_rate": 1.0,
+  "metric_pass_rates": {
+    "preference_extraction": 1.0,
+    "negative_preference_preservation": 1.0,
+    "color_restriction_accuracy": 1.0,
+    "style_classification": 1.0,
+    "explicit_vs_inferred": 1.0,
+    "conflict_detection": 1.0,
+    "missing_information": 1.0,
+    "follow_up_questions": 1.0,
+    "furniture_and_materials": 1.0,
+    "json_validity": 1.0
+  },
+  "metric_counts": {
+    "preference_extraction": {
+      "passed": 33,
+      "applicable": 33
+    },
+    "negative_preference_preservation": {
+      "passed": 126,
+      "applicable": 126
+    },
+    "color_restriction_accuracy": {
+      "passed": 76,
+      "applicable": 76
+    },
+    "style_classification": {
+      "passed": 21,
+      "applicable": 21
+    },
+    "explicit_vs_inferred": {
+      "passed": 126,
+      "applicable": 126
+    },
+    "conflict_detection": {
+      "passed": 43,
+      "applicable": 43
+    },
+    "missing_information": {
+      "passed": 20,
+      "applicable": 20
+    },
+    "follow_up_questions": {
+      "passed": 10,
+      "applicable": 10
+    },
+    "furniture_and_materials": {
+      "passed": 25,
+      "applicable": 25
+    },
+    "json_validity": {
+      "passed": 126,
+      "applicable": 126
+    }
+  },
+  "results": [
+    {
+      "id": "T01",
+      "category": "phase1: cozy minimalist / negative color",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T02",
+      "category": "phase1: scandinavian / negative color",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T03",
+      "category": "phase1: mood-only request / negative color",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T04",
+      "category": "phase1: budget / household constraints",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T05",
+      "category": "phase1: contradiction (minimalist vs. displays)",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T06",
+      "category": "phase1: contradiction (dark mood vs. no dark colors)",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T07",
+      "category": "phase1: accessibility",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T08",
+      "category": "phase1: industrial / negative color",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T09",
+      "category": "phase1: ambiguous",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T10",
+      "category": "phase1: japandi / scoped negative color",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T11",
+      "category": "phase1: contradiction (household disagreement)",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T12",
+      "category": "phase1: small space / layout",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T13",
+      "category": "phase1: farmhouse / material restriction (not a color)",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T14",
+      "category": "phase1: children / negative color",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T15",
+      "category": "phase1: luxury / contradiction (gold)",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T16",
+      "category": "phase1: bohemian / multiple negative colors",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T17",
+      "category": "phase1: mid-century / rental constraint",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T18",
+      "category": "phase1: ambiguous / fragmented language",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T19",
+      "category": "phase1: budget / allergy / layout",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "T20",
+      "category": "phase1: complex natural language / aliases",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "missing_information": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P001",
+      "category": "color nlu",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P002",
+      "category": "color nlu",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P003",
+      "category": "color nlu / shade only",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P004",
+      "category": "color nlu / undertone",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P005",
+      "category": "color nlu / exception",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P006",
+      "category": "color nlu / post-negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P007",
+      "category": "color nlu / keep out",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P008",
+      "category": "color nlu",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P009",
+      "category": "color nlu / tone",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P010",
+      "category": "contradiction / undertone",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P011",
+      "category": "contradiction / family",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P012",
+      "category": "contradiction / depth",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P013",
+      "category": "color nlu / vivid",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P014",
+      "category": "color nlu / exception",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P015",
+      "category": "color nlu / scope",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P016",
+      "category": "color nlu / undertone",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P017",
+      "category": "color + finish",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P018",
+      "category": "color nlu",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P019",
+      "category": "color nlu / scoped to furniture",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P020",
+      "category": "color nlu / shade vs family",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P021",
+      "category": "color nlu / so over",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P022",
+      "category": "color nlu / soft negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P023",
+      "category": "color nlu / post-negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P024",
+      "category": "color nlu / list",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P025",
+      "category": "color nlu / mixed",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P026",
+      "category": "known hard case / negation across comma",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P027",
+      "category": "household / colors",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P030",
+      "category": "contradiction / style vs quantity",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P031",
+      "category": "contradiction / lighting",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P032",
+      "category": "contradiction / budget",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P033",
+      "category": "contradiction / mood vs color",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P034",
+      "category": "contradiction / styles",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P035",
+      "category": "contradiction / furniture",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P036",
+      "category": "contradiction / material",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P037",
+      "category": "contradiction / calm vs bold",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P038",
+      "category": "no contradiction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P039",
+      "category": "no contradiction",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P040",
+      "category": "no contradiction",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P041",
+      "category": "no contradiction",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P050",
+      "category": "follow-up / vague",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P051",
+      "category": "follow-up / ownership",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P052",
+      "category": "follow-up / existing furniture known",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P053",
+      "category": "follow-up / everything known",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P054",
+      "category": "follow-up / renting known",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P055",
+      "category": "follow-up / tentative",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P056",
+      "category": "follow-up / existing furniture",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "follow_up_questions": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P060",
+      "category": "furniture + materials",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P061",
+      "category": "finishes",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P062",
+      "category": "prohibited furniture",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P063",
+      "category": "materials / list",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P064",
+      "category": "materials",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P065",
+      "category": "materials / kids",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P066",
+      "category": "materials / nuance",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "conflict_detection": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P067",
+      "category": "materials",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P068",
+      "category": "finishes",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P069",
+      "category": "materials",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P070",
+      "category": "prohibited furniture",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "P071",
+      "category": "complex",
+      "passed": true,
+      "metrics": {
+        "preference_extraction": true,
+        "negative_preference_preservation": true,
+        "style_classification": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C001",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C002",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C003",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C004",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C005",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C006",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C007",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C008",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C009",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C010",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C011",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C012",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C013",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C014",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C015",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C016",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C017",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C018",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C019",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C020",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C021",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C022",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C023",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C024",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C025",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C026",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C027",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C028",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C029",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C030",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C031",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C032",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C033",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C034",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C035",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "C036",
+      "category": "templated color negation",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "M001",
+      "category": "templated material restriction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "M002",
+      "category": "templated material restriction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "M003",
+      "category": "templated material restriction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "M004",
+      "category": "templated material restriction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "M005",
+      "category": "templated material restriction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "M006",
+      "category": "templated material restriction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "M007",
+      "category": "templated material restriction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "M008",
+      "category": "templated material restriction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "M009",
+      "category": "templated material restriction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "M010",
+      "category": "templated material restriction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "M011",
+      "category": "templated material restriction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    },
+    {
+      "id": "M012",
+      "category": "templated material restriction",
+      "passed": true,
+      "metrics": {
+        "negative_preference_preservation": true,
+        "color_restriction_accuracy": true,
+        "explicit_vs_inferred": true,
+        "furniture_and_materials": true,
+        "json_validity": true
+      },
+      "failures": {}
+    }
+  ]
+}

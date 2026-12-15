@@ -45,14 +45,16 @@ from typing import Any, Callable, Literal, Optional
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 # =====================================================================================
 # 2. CONFIGURATION
 # =====================================================================================
 APP_NAME = "Interior Design Brief Generator"
-APP_VERSION = "2.0.0"
+APP_VERSION = "3.0.0"
 BASE_DIR = Path(__file__).resolve().parent
 
 load_dotenv(BASE_DIR / ".env")
@@ -73,6 +75,8 @@ class Settings:
     llm_retry_backoff_seconds: float = 1.0
     llm_repair_attempts: int = 1          # extra attempts when the model's JSON fails validation
     max_request_chars: int = 2000
+    cors_origins: tuple[str, ...] = ("http://localhost:5173", "http://127.0.0.1:5173")
+    frontend_dist: str = str(BASE_DIR / "frontend" / "dist")
     eval_cases_path: str = str(BASE_DIR / "eval_cases.json")
 
     @classmethod
@@ -96,6 +100,9 @@ class Settings:
             llm_retry_backoff_seconds=env_float("LLM_RETRY_BACKOFF_SECONDS", 1.0),
             llm_repair_attempts=int(env_float("LLM_REPAIR_ATTEMPTS", 1)),
             max_request_chars=int(env_float("MAX_REQUEST_CHARS", 2000)),
+            cors_origins=tuple(o.strip() for o in os.getenv(
+                "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip() and o.strip() != "*"),
+            frontend_dist=os.getenv("FRONTEND_DIST", str(BASE_DIR / "frontend" / "dist")),
             eval_cases_path=os.getenv("EVAL_CASES_PATH", str(BASE_DIR / "eval_cases.json")),
         )
 
@@ -690,6 +697,40 @@ class DesignBriefRequest(StrictModel):
         if len(value) > SETTINGS.max_request_chars:
             raise ValueError(f"request exceeds {SETTINGS.max_request_chars} characters")
         return value
+
+
+class SelectionCheckRequest(StrictModel):
+    request: str = Field(..., min_length=1, description="The design request whose restrictions apply.")
+    items: list[str] = Field(..., min_length=1, max_length=200,
+                             description="Things the user wants to use, e.g. 'Charcoal', 'Leather', 'Navy sofa'.")
+
+    @field_validator("request")
+    @classmethod
+    def request_limits(cls, value: str) -> str:
+        """Same limits as a design brief request."""
+        value = value.strip()
+        if not value or len(value) > SETTINGS.max_request_chars:
+            raise ValueError(f"request must be 1-{SETTINGS.max_request_chars} characters")
+        return value
+
+    @field_validator("items")
+    @classmethod
+    def item_limits(cls, items: list[str]) -> list[str]:
+        """Reject blank or over-long items."""
+        if any(not i.strip() or len(i) > 120 for i in items):
+            raise ValueError("items must be 1-120 characters")
+        return [i.strip() for i in items]
+
+
+class SelectionCheckResult(StrictModel):
+    item: str
+    allowed: bool
+    restriction: Optional[str] = Field(None, description="The user restriction this item would violate.")
+
+
+class SelectionCheckResponse(StrictModel):
+    results: list[SelectionCheckResult]
+    restrictions: list[str] = Field(default_factory=list, description="Every restriction found in the request.")
 
 
 class LLMRejectedItem(StrictModel):
@@ -2097,10 +2138,34 @@ def design_brief_endpoint(payload: DesignBriefRequest) -> DesignBriefResponse:
     return create_design_brief(payload.request, payload.use_llm)
 
 
-@app.get("/", include_in_schema=False)
-def root() -> RedirectResponse:
-    """Send visitors of the bare address to the interactive API docs."""
-    return RedirectResponse(url="/docs")
+@app.post("/api/v1/check-selection", response_model=SelectionCheckResponse, tags=["design brief"],
+          summary="Check items against the restrictions in a design request")
+def check_selection_endpoint(payload: SelectionCheckRequest) -> SelectionCheckResponse:
+    """Server-side restriction check used by the 3D customizer, so the frontend never decides what is allowed."""
+    return check_selection(payload.request, payload.items)
+
+
+def check_selection(request_text: str, items: list[str]) -> SelectionCheckResponse:
+    """Run each item through the same validator that guards design briefs."""
+    prefs = extract_preferences(request_text)
+    results = []
+    for item in items:
+        violation = find_restriction_violation(item, prefs)
+        results.append(SelectionCheckResult(item=item, allowed=violation is None, restriction=violation))
+    return SelectionCheckResponse(results=results, restrictions=restriction_labels(prefs))
+
+
+def frontend_index() -> Optional[Path]:
+    """The built frontend's index.html, if `npm run build` has been run."""
+    index = Path(SETTINGS.frontend_dist) / "index.html"
+    return index if index.is_file() else None
+
+
+@app.get("/", include_in_schema=False, response_model=None)
+def root() -> FileResponse | RedirectResponse:
+    """Serve the 3D frontend when it has been built; otherwise send visitors to the API docs."""
+    index = frontend_index()
+    return FileResponse(index) if index else RedirectResponse(url="/docs")
 
 
 @app.get("/health", tags=["system"], summary="Health check")
@@ -2123,7 +2188,32 @@ def info() -> dict[str, Any]:
         "restriction_kinds": ["shade", "family", "family_attribute", "attribute", "families"],
         "conflict_kinds": ["color", "tone", "style", "lighting", "budget", "furniture", "material"],
         "max_follow_up_questions": MAX_FOLLOW_UP_QUESTIONS,
+        "endpoints": ["POST /api/v1/design-brief", "POST /api/v1/check-selection", "GET /api/v1/info", "GET /health"],
+        "frontend_built": frontend_index() is not None,
     }
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=list(SETTINGS.cors_origins),   # explicit allow-list from CORS_ORIGINS; "*" is ignored
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+    allow_credentials=False,
+)
+
+
+def mount_frontend(application: FastAPI, dist: Path) -> list[str]:
+    """Serve the built frontend's static folders (assets/, models/, ...) next to the API."""
+    mounted = []
+    if (dist / "index.html").is_file():
+        for child in sorted(dist.iterdir()):
+            if child.is_dir() and child.name not in ("api", "docs", "health"):
+                application.mount(f"/{child.name}", StaticFiles(directory=child), name=f"frontend-{child.name}")
+                mounted.append(child.name)
+    return mounted
+
+
+FRONTEND_MOUNTS = mount_frontend(app, Path(SETTINGS.frontend_dist))
 
 
 # =====================================================================================
@@ -2483,7 +2573,11 @@ def test_api_endpoints() -> None:
     from fastapi.testclient import TestClient
     with TestClient(app) as client:
         assert client.get("/health").json()["status"] == "ok"
-        assert client.get("/", follow_redirects=False).headers["location"] == "/docs"
+        root_response = client.get("/", follow_redirects=False)
+        if frontend_index():
+            assert root_response.status_code == 200 and "text/html" in root_response.headers["content-type"]
+        else:
+            assert root_response.headers["location"] == "/docs"
         assert "colors_to_avoid" in client.get("/api/v1/info").json()["categories"]
         ok = client.post("/api/v1/design-brief", json={"request": "Make it cozy but not cluttered, I hate gray."})
         assert ok.status_code == 200 and ok.json()["brief"]["colors_to_avoid"]["explicit"]
@@ -2525,6 +2619,27 @@ def test_evaluation_reports_real_rates() -> None:
 
 
 # ----------------------------------------------------------------------------- Phase 2 tests
+def test_check_selection_uses_backend_restrictions() -> None:
+    response = check_selection("Cozy living room, I hate gray, no leather.", ["Charcoal", "Cream", "Leather", "Linen", "Slate sofa"])
+    verdicts = {r.item: r.allowed for r in response.results}
+    assert verdicts == {"Charcoal": False, "Cream": True, "Leather": False, "Linen": True, "Slate sofa": False}
+    assert "Gray (all shades)" in response.restrictions
+
+
+def test_check_selection_endpoint_and_cors() -> None:
+    from fastapi.testclient import TestClient
+    with TestClient(app) as client:
+        ok = client.post("/api/v1/check-selection", json={"request": "No navy please.", "items": ["Navy", "Sage green"]})
+        assert ok.status_code == 200 and [r["allowed"] for r in ok.json()["results"]] == [False, True]
+        assert client.post("/api/v1/check-selection", json={"request": "x", "items": []}).status_code == 422
+        allowed = client.options("/api/v1/design-brief", headers={"Origin": "http://localhost:5173",
+                                                                  "Access-Control-Request-Method": "POST"})
+        assert allowed.headers.get("access-control-allow-origin") == "http://localhost:5173"
+        blocked = client.options("/api/v1/design-brief", headers={"Origin": "https://evil.example",
+                                                                  "Access-Control-Request-Method": "POST"})
+        assert "access-control-allow-origin" not in blocked.headers
+
+
 def test_phase1_cases_still_pass() -> None:
     cases = [c for c in json.loads(Path(SETTINGS.eval_cases_path).read_text(encoding="utf-8")) if c["id"].startswith("T")]
     assert len(cases) == 20
