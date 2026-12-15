@@ -41,6 +41,9 @@ python main.py evaluate --cases heldout_cases.json  # 25 held-out scenarios
 
 ## Public deployment
 
+**Live site:** https://nocturne-ai-interior-design.vercel.app  
+**API:** https://nocturne-api-9vm7.onrender.com (health: `/health`, docs: `/docs`)
+
 The live site is split across two free hosts:
 
 | Part | Host | Config |
